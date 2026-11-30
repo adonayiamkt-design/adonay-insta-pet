@@ -177,7 +177,7 @@
       <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
       <div class="example-grid">
         <div class="example-box">
-          <h4>📷 Antes — 4K</h4>
+          <h4>📷 Antes</h4>
           <img src="foto-exemplo-4k.jpg" alt="Foto original do pet" />
           <p class="label">Foto tirada com celular</p>
         </div>
@@ -188,23 +188,6 @@
             <img src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" style="position:absolute;bottom:8px;right:8px;height:32px;opacity:0.85;border-radius:4px;" />
           </div>
           <p class="label">Foto profissional com IA + marca d'água Adonay</p>
-        </div>
-      </div>
-      <div style="margin-top:24px;">
-        <div class="example-grid">
-          <div class="example-box">
-            <h4>📷 Antes — Pixar 3D</h4>
-            <img src="foto-original.jpg" alt="Foto original do pet" />
-            <p class="label">Foto tirada com celular</p>
-          </div>
-          <div class="example-box">
-            <h4>✨ Depois — Cartoon Pixar 3D</h4>
-            <div style="position:relative;">
-              <img src="foto-pixar3d.png" alt="Foto profissional estilo Pixar 3D" />
-              <img src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" style="position:absolute;bottom:8px;right:8px;height:32px;opacity:0.85;border-radius:4px;" />
-            </div>
-            <p class="label">Foto profissional com IA + marca d'água Adonay</p>
-          </div>
         </div>
       </div>
     </div>
@@ -465,8 +448,8 @@
     });
 
     const captions = {
-      '4k': "📸 Foto profissional do nosso pet em qualidade 4K! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #adonayinstapet #fotopet #petlife #cachorro #gato #petcare #4k #banhoetosapet",
-      'pixar3d': "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço e agende seu banho e tosa! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #adonayinstapet #petlovers #cutedog #petillustration #3dpet #pixar #banhoetosapet"
+      '4k': "📸 Foto profissional do nosso pet em qualidade 4K! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #adonayinstapet #fotopet #petlife #cachorro #gato #petcare #4k #banhoetosapet #agendarbanhoetosa",
+      'pixar3d': "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço e agende seu banho e tosa! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #adonayinstapet #petlovers #cutedog #petillustration #3dpet #pixar #banhoetosapet #agendarbanhoetosa"
     };
 
     const keywords = {
@@ -487,20 +470,18 @@
       resultSection.classList.remove('active');
       generateBtn.disabled = true;
 
-      await new Promise(resolve => setTimeout(resolve, 2500));
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       const reader = new FileReader();
       reader.onload = function(ev) {
-        // Set canvas size based on original image
         const img = new Image();
         img.onload = function() {
           canvas.width = img.naturalWidth;
           canvas.height = img.naturalHeight;
 
-          // Clear canvas
           ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-          // Draw the original image (the user's photo) with style filter
+          // Apply filter based on style
           if (selectedStyle === 'pixar3d') {
             ctx.filter = 'brightness(1.2) contrast(1.4) saturate(1.8) hue-rotate(10deg)';
           } else {
