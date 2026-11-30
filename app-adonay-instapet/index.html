@@ -436,6 +436,19 @@
     let igConnected = false;
     let stickerText = 'Hora do Banho! 🐾';
 
+    // Cores da logomarca Adonay Mídia Social
+    const BRAND = { primary: '#7E01E0', secondary: '#7800B0', accent: '#FE00CE', white: '#FFFFFF', black: '#000000' };
+    function rr(ctx, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
     function connectInstagram() {
       const btn = document.querySelector('.ig-connect-btn');
       const box = document.getElementById('igConnect');
@@ -652,9 +665,8 @@
       return ctx;
     }
 
-    function drawStickerText(ctx, canvas, text) {
+    function drawStickerText(ctx, text, w, h) {
       if (!text) return;
-      const w = canvas.width, h = canvas.height;
       const fontSize = Math.min(150, Math.max(46, w / 10));
       ctx.font = `900 ${fontSize}px 'Arial Black', 'Arial Bold', Impact, sans-serif`;
       ctx.textAlign = 'center';
@@ -676,9 +688,9 @@
         const ly = startY - (lines.length - 1) * lineH / 2 + idx * lineH;
         ctx.lineWidth = strokeW;
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = 'rgba(80, 0, 110, 0.95)';
+        ctx.strokeStyle = BRAND.primary; // cor da logomarca
         ctx.strokeText(ln, w / 2, ly);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = BRAND.white; // cor da logomarca
         ctx.fillText(ln, w / 2, ly);
       });
       return true;
@@ -735,9 +747,30 @@
       try {
         const img = await loadImageFromFile(originalFile);
         const ctx = paintTransformed(canvas, img, selectedStyle, 3840);
-        await drawWatermark(ctx, canvas);
         if (stickerText) {
-          drawStickerText(ctx, canvas, stickerText);
+          // Sticker com fundo nas cores da logomarca + pet + frase
+          const inset = Math.round(Math.min(canvas.width, canvas.height) * 0.055);
+          const pw = canvas.width - inset * 2;
+          const ph = canvas.height - inset * 2;
+          const r = Math.round(Math.min(pw, ph) * 0.16);
+          const grad = ctx.createLinearGradient(inset, inset, canvas.width - inset, canvas.height - inset);
+          grad.addColorStop(0, BRAND.primary);
+          grad.addColorStop(1, BRAND.secondary);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.save();
+          rr(ctx, inset, inset, pw, ph, r);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.clip();
+          ctx.beginPath();
+          rr(ctx, inset, inset, pw, ph, r);
+          ctx.clip();
+          ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height, inset, inset, pw, ph);
+          ctx.restore();
+          await drawWatermark(ctx, canvas);
+          drawStickerText(ctx, stickerText, pw, ph);
+        } else {
+          await drawWatermark(ctx, canvas);
         }
 
         const captionEnabled = document.getElementById('toggleCaption').checked;
