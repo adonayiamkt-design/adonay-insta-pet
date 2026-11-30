@@ -337,10 +337,20 @@
     </div>
   </section>
 
+  <!-- Sticker custom text -->
+  <section class="generate-section" id="stickerSection" style="display:none;">
+    <div class="container" style="text-align:center;">
+      <h3 style="color:var(--primary); margin-bottom:6px;">🎨 Crie seu sticker</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite a frase — o app desenha o sticker com o seu pet em 3D/cartoon.</p>
+      <input id="stickerText" type="text" maxlength="40" placeholder="Ex: Hora do Banho! 🐾" style="width:100%;max-width:480px;padding:14px;border:2px solid var(--primary);border-radius:12px;font-size:1.15rem;font-weight:700;color:var(--primary);background:#fff;outline:none;text-align:center;" />
+      <p id="stickerHint" style="color:var(--muted);font-size:0.8rem;margin-top:8px;">Frase atual: "Hora do Banho! 🐾"</p>
+    </div>
+  </section>
+
   <!-- Loading -->
   <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p>Transformando sua foto com IA... Aplicando estilo, efeito 4K, marca d'água e gerando legenda.</p>
+    <p>Transformando sua foto com IA... Aplicando estilo, efeito, marca d'água, criando sticker e gerando legenda.</p>
   </div>
 
   <!-- Result -->
@@ -424,6 +434,7 @@
     let originalFile = null;
     let watermarkFile = null;
     let igConnected = false;
+    let stickerText = 'Hora do Banho! 🐾';
 
     function connectInstagram() {
       const btn = document.querySelector('.ig-connect-btn');
@@ -471,11 +482,21 @@
         document.getElementById('originalImg').src = ev.target.result;
         document.getElementById('previewArea').classList.add('active');
         document.getElementById('styleSection').style.display = 'block';
+        document.getElementById('stickerSection').style.display = 'block';
         document.getElementById('generateSection').style.display = 'block';
         renderPreview();
       };
       reader.readAsDataURL(file);
     });
+
+    const stickerTextInput = document.getElementById('stickerText');
+    if (stickerTextInput) {
+      stickerTextInput.addEventListener('input', function(e) {
+        stickerText = e.target.value.trim();
+        const hint = document.getElementById('stickerHint');
+        if (hint) hint.textContent = stickerText ? 'Frase: "' + stickerText + '"' : 'Frase atual: "Hora do Banho! 🐾"';
+      });
+    }
 
     const uploadCard = document.getElementById('uploadCard');
     uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
@@ -631,6 +652,38 @@
       return ctx;
     }
 
+    function drawStickerText(ctx, canvas, text) {
+      if (!text) return;
+      const w = canvas.width, h = canvas.height;
+      const fontSize = Math.min(150, Math.max(46, w / 10));
+      ctx.font = `900 ${fontSize}px 'Arial Black', 'Arial Bold', Impact, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const maxW = w * 0.82;
+      const words = String(text).split(' ');
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width <= maxW) { line = test; } else { lines.push(line); line = word; }
+      }
+      if (line) lines.push(line);
+      const lineH = fontSize * 1.2;
+      const totalH = lines.length * lineH;
+      let startY = h / 2 - totalH / 2 + lineH / 2;
+      const strokeW = Math.max(4, fontSize / 12);
+      lines.forEach((ln, idx) => {
+        const ly = startY - (lines.length - 1) * lineH / 2 + idx * lineH;
+        ctx.lineWidth = strokeW;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(80, 0, 110, 0.95)';
+        ctx.strokeText(ln, w / 2, ly);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(ln, w / 2, ly);
+      });
+      return true;
+    }
+
     async function drawWatermark(ctx, canvas) {
       const enabled = document.getElementById('toggleWatermark').checked;
       if (!enabled) return;
@@ -683,6 +736,9 @@
         const img = await loadImageFromFile(originalFile);
         const ctx = paintTransformed(canvas, img, selectedStyle, 3840);
         await drawWatermark(ctx, canvas);
+        if (stickerText) {
+          drawStickerText(ctx, canvas, stickerText);
+        }
 
         const captionEnabled = document.getElementById('toggleCaption').checked;
         const captionBox = document.getElementById('captionBox');
@@ -691,9 +747,13 @@
 
         const resultTitle = document.getElementById('resultTitle');
         if (selectedStyle === 'pixar3d') {
-          resultTitle.innerHTML = '🎨 Sua foto em <strong>Cartoon Pixar 3D</strong> está pronta!';
+          resultTitle.innerHTML = stickerText
+            ? `🎨 Sticker criado: <strong>"${stickerText}"</strong> com Cartoon Pixar 3D está pronta!`
+            : '🎨 Sua foto em <strong>Cartoon Pixar 3D</strong> está pronta!';
         } else {
-          resultTitle.innerHTML = '✨ Sua foto profissional <strong>4K</strong> está pronta!';
+          resultTitle.innerHTML = stickerText
+            ? `✨ Sticker criado: <strong>"${stickerText}"</strong> com Efeito 4K está pronta!`
+            : '✨ Sua foto profissional <strong>4K</strong> está pronta!';
         }
 
         const keywordsEnabled = document.getElementById('toggleKeywords').checked;
