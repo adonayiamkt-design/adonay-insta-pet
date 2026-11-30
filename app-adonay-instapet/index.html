@@ -145,7 +145,11 @@
 
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.6rem; }
-      .example-grid { grid-template-columns: 1fr; }
+      .example-grid { gap: 10px; }
+      .example-frame { height: 230px; }
+      .example-box { padding: 8px; }
+      .example-box h4 { font-size: 0.8rem; }
+      .example-box .label { font-size: 0.72rem; }
       .settings-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -183,27 +187,6 @@
       <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
 
       <div class="example-group">
-        <h3 class="example-title">✨ Efeito 4K</h3>
-        <div class="example-grid">
-          <div class="example-box">
-            <h4>📷 Antes — sem 4K</h4>
-            <div class="example-frame">
-              <img src="exemplo-antes-sem-4k.jpg" alt="Foto original do pet sem efeito 4K" />
-            </div>
-            <p class="label">Foto tirada com celular</p>
-          </div>
-          <div class="example-box">
-            <h4>✨ Depois — com 4K</h4>
-            <div class="example-frame example-img-wrap">
-              <img src="exemplo-depois-4k.png" alt="Foto profissional do pet com efeito 4K" />
-              <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
-            </div>
-            <p class="label">Foto profissional 4K + marca d'água Adonay</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="example-group">
         <h3 class="example-title">🎨 Cartoon Pixar 3D</h3>
         <div class="example-grid">
           <div class="example-box">
@@ -220,6 +203,27 @@
               <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
             </div>
             <p class="label">Estilo Cartoon Pixar 3D + marca d'água Adonay</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3 class="example-title">✨ Efeito 4K</h3>
+        <div class="example-grid">
+          <div class="example-box">
+            <h4>📷 Antes — sem 4K</h4>
+            <div class="example-frame">
+              <img src="exemplo-antes-sem-4k.jpg" alt="Foto original do pet sem efeito 4K" />
+            </div>
+            <p class="label">Foto tirada com celular</p>
+          </div>
+          <div class="example-box">
+            <h4>✨ Depois — com 4K</h4>
+            <div class="example-frame example-img-wrap">
+              <img src="exemplo-depois-4k.png" alt="Foto profissional do pet com efeito 4K" />
+              <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
+            </div>
+            <p class="label">Foto profissional 4K + marca d'água Adonay</p>
           </div>
         </div>
       </div>
