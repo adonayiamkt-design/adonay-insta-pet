@@ -6,11 +6,11 @@ uso gratuito, inclusive comercial, sem necessidade de atribuição.
 
 | Arquivo | Onde aparece | Foto no Pexels |
 | --- | --- | --- |
-| `apresentacao.jpg` | Seção "Porque eles merecem o melhor" | https://www.pexels.com/photo/6131149/ |
 | `valores-planos.jpg` | Bloco "Planos de banho e tosa" | https://www.pexels.com/photo/16544122/ |
 
 ## Já substituídas por fotos reais
 
+- `apresentacao.jpg` — seção "Porque eles merecem o melhor" (tosa na mesa)
 - `valores-banho.jpg` — bloco "Banhos avulsos" (banho com espuma na banheira)
 
 - `experiencia.jpg` — seção "Nossa experiência" (banho no salão)
