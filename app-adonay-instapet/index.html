@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adonay InstaPet — Transforme fotos dos seus pets em fotos profissionais</title>
-  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA estilo Pixar 3D ou 4K. Marca d'água, legenda e palavras-chave. Poste em 1 clique." />
+  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA. Efeito 4K ou Cartoon Pixar 3D, marca d'água, legenda e palavras-chave. Poste em 1 clique." />
   <style>
     :root {
       --primary: #7E01E0;
@@ -178,13 +178,13 @@
       <div class="example-grid">
         <div class="example-box">
           <h4>📷 Antes — 4K</h4>
-          <img src="foto-original-4k.jpg" alt="Foto original do pet" />
+          <img src="foto-exemplo-4k.jpg" alt="Foto original do pet" />
           <p class="label">Foto tirada com celular</p>
         </div>
         <div class="example-box">
           <h4>✨ Depois — Efeito 4K</h4>
           <div style="position:relative;">
-            <img src="foto-4k.png" alt="Foto profissional efeito 4K" />
+            <img src="foto-exemplo-4k-depois.jpg" alt="Foto profissional efeito 4K" />
             <img src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" style="position:absolute;bottom:8px;right:8px;height:32px;opacity:0.85;border-radius:4px;" />
           </div>
           <p class="label">Foto profissional com IA + marca d'água Adonay</p>
@@ -465,13 +465,13 @@
     });
 
     const captions = {
-      '4k': "📸 Foto profissional do nosso pet em qualidade 4K! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #adonayinstapet #fotopet #petlife #cachorro #gato #petcare #4k",
-      'pixar3d': "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #adonayinstapet #petlovers #cutedog #petillustration #3dpet #pixar"
+      '4k': "📸 Foto profissional do nosso pet em qualidade 4K! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #adonayinstapet #fotopet #petlife #cachorro #gato #petcare #4k #banhoetosapet",
+      'pixar3d': "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço e agende seu banho e tosa! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #adonayinstapet #petlovers #cutedog #petillustration #3dpet #pixar #banhoetosapet"
     };
 
     const keywords = {
-      '4k': ["pet shop", "banho e tosa", "fotos profissionais pet", "marketing pet", "cuidados pet", "grooming", "pet care", "veterinária", "4k pet", "foto 4k"],
-      'pixar3d': ["pet cartoon", "pixar 3d", "arte pet", "ilustração pet", "pet art", "pet shop", "banho e tosa", "3d pet", "pixar pet", "cartoon pet"]
+      '4k': ["pet shop", "banho e tosa", "fotos profissionais pet", "marketing pet", "cuidados pet", "grooming", "pet care", "veterinária", "4k pet", "foto 4k", "agendar banho e tosa", "pet shop perto de mim"],
+      'pixar3d': ["pet cartoon", "pixar 3d", "arte pet", "ilustração pet", "pet art", "pet shop", "banho e tosa", "3d pet", "pixar pet", "cartoon pet", "agendar banho e tosa", "pet shop perto de mim"]
     };
 
     async function generatePhoto() {
@@ -489,75 +489,80 @@
 
       await new Promise(resolve => setTimeout(resolve, 2500));
 
-      // Determine which image to use based on style
-      const imgSrc = selectedStyle === 'pixar3d' ? 'foto-pixar3d.png' : 'foto-4k.png';
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        // Set canvas size based on original image
+        const img = new Image();
+        img.onload = function() {
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
 
-      // Load the result image
-      const resultImage = new Image();
-      resultImage.crossOrigin = 'anonymous';
-      resultImage.onload = function() {
-        // Set canvas size to image size (full quality)
-        canvas.width = resultImage.naturalWidth;
-        canvas.height = resultImage.naturalHeight;
+          // Clear canvas
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Clear canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+          // Draw the original image (the user's photo) with style filter
+          if (selectedStyle === 'pixar3d') {
+            ctx.filter = 'brightness(1.2) contrast(1.4) saturate(1.8) hue-rotate(10deg)';
+          } else {
+            ctx.filter = 'brightness(1.1) contrast(1.25) saturate(1.4)';
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          ctx.filter = 'none';
 
-        // Draw image
-        ctx.drawImage(resultImage, 0, 0, canvas.width, canvas.height);
+          // Draw watermark if enabled
+          const wmEnabled = document.getElementById('toggleWatermark').checked;
+          const wmPreview = document.getElementById('watermarkPreview');
+          if (wmEnabled && wmPreview.src && wmPreview.src !== window.location.href) {
+            const wmImg = new Image();
+            wmImg.crossOrigin = 'anonymous';
+            wmImg.onload = function() {
+              const wmHeight = canvas.height * 0.1;
+              const wmWidth = wmImg.naturalWidth * (wmHeight / wmImg.naturalHeight);
+              const x = canvas.width - wmWidth - 20;
+              const y = canvas.height - wmHeight - 20;
+              ctx.globalAlpha = 0.85;
+              ctx.drawImage(wmImg, x, y, wmWidth, wmHeight);
+              ctx.globalAlpha = 1.0;
+            };
+            wmImg.src = wmPreview.src;
+          }
 
-        // Draw watermark if enabled
-        const wmEnabled = document.getElementById('toggleWatermark').checked;
-        const wmPreview = document.getElementById('watermarkPreview');
-        if (wmEnabled && wmPreview.src && wmPreview.src !== window.location.href) {
-          const wmImg = new Image();
-          wmImg.crossOrigin = 'anonymous';
-          wmImg.onload = function() {
-            const wmHeight = canvas.height * 0.1;
-            const wmWidth = wmImg.naturalWidth * (wmHeight / wmImg.naturalHeight);
-            const x = canvas.width - wmWidth - 20;
-            const y = canvas.height - wmHeight - 20;
-            ctx.globalAlpha = 0.85;
-            ctx.drawImage(wmImg, x, y, wmWidth, wmHeight);
-            ctx.globalAlpha = 1.0;
-          };
-          wmImg.src = wmPreview.src;
-        }
+          // Caption
+          const captionEnabled = document.getElementById('toggleCaption').checked;
+          const captionBox = document.getElementById('captionBox');
+          if (captionEnabled) {
+            captionBox.textContent = captions[selectedStyle] || captions['4k'];
+            captionBox.style.display = 'block';
+          } else {
+            captionBox.style.display = 'none';
+          }
 
-        // Caption
-        const captionEnabled = document.getElementById('toggleCaption').checked;
-        const captionBox = document.getElementById('captionBox');
-        if (captionEnabled) {
-          captionBox.textContent = captions[selectedStyle] || captions['4k'];
-          captionBox.style.display = 'block';
-        } else {
-          captionBox.style.display = 'none';
-        }
+          // Keywords
+          const keywordsEnabled = document.getElementById('toggleKeywords').checked;
+          const kwBox = document.getElementById('keywordsBox');
+          const tagsContainer = document.getElementById('keywordsTags');
+          if (keywordsEnabled) {
+            const kws = keywords[selectedStyle] || keywords['4k'];
+            tagsContainer.innerHTML = '';
+            kws.forEach(kw => {
+              const tag = document.createElement('span');
+              tag.className = 'tag';
+              tag.textContent = '#' + kw.replace(/\s+/g, '');
+              tagsContainer.appendChild(tag);
+            });
+            kwBox.style.display = 'block';
+          } else {
+            kwBox.style.display = 'none';
+          }
 
-        // Keywords
-        const keywordsEnabled = document.getElementById('toggleKeywords').checked;
-        const kwBox = document.getElementById('keywordsBox');
-        const tagsContainer = document.getElementById('keywordsTags');
-        if (keywordsEnabled) {
-          const kws = keywords[selectedStyle] || keywords['4k'];
-          tagsContainer.innerHTML = '';
-          kws.forEach(kw => {
-            const tag = document.createElement('span');
-            tag.className = 'tag';
-            tag.textContent = '#' + kw.replace(/\s+/g, '');
-            tagsContainer.appendChild(tag);
-          });
-          kwBox.style.display = 'block';
-        } else {
-          kwBox.style.display = 'none';
-        }
-
-        loading.classList.remove('active');
-        resultSection.classList.add('active');
-        generateBtn.disabled = false;
-        resultSection.scrollIntoView({ behavior: 'smooth' });
+          loading.classList.remove('active');
+          resultSection.classList.add('active');
+          generateBtn.disabled = false;
+          resultSection.scrollIntoView({ behavior: 'smooth' });
+        };
+        img.src = ev.target.result;
       };
-      resultImage.src = imgSrc;
+      reader.readAsDataURL(originalFile);
     }
 
     function downloadImage() {
