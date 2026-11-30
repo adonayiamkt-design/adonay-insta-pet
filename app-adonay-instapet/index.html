@@ -347,7 +347,7 @@
   <section class="result-section" id="resultSection">
     <div class="container">
       <div class="result-card">
-        <h3>✨ Sua foto profissional está pronta!</h3>
+        <h3 id="resultTitle">✨ Sua foto profissional está pronta!</h3>
         <div class="result-image-wrapper">
           <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:block;"></canvas>
         </div>
@@ -688,6 +688,13 @@
         const captionBox = document.getElementById('captionBox');
         captionBox.textContent = captions[selectedStyle] || captions['4k'];
         captionBox.style.display = captionEnabled ? 'block' : 'none';
+
+        const resultTitle = document.getElementById('resultTitle');
+        if (selectedStyle === 'pixar3d') {
+          resultTitle.innerHTML = '🎨 Sua foto em <strong>Cartoon Pixar 3D</strong> está pronta!';
+        } else {
+          resultTitle.innerHTML = '✨ Sua foto profissional <strong>4K</strong> está pronta!';
+        }
 
         const keywordsEnabled = document.getElementById('toggleKeywords').checked;
         const kwBox = document.getElementById('keywordsBox');
