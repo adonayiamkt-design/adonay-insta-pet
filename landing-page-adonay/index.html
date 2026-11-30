@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Profissional para Banho e Tosa | Adonay Mídia Social</title>
+  <meta name="description" content="Site profissional para Banho e Tosa por R$ 500 + mensalidade com 50% OFF nos 2 primeiros meses. Entrega em 2 semanas. Responsivo e otimizado para Google." />
+  <!-- Adonay Brand Colors: Roxo #7E01E0, Roxo escuro #7800B0, Magenta #FE00CE, Branco #FFFFFF, Preto #000000 -->
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1079867173302933');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1079867173302933&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+  <style>
+    :root {
+      --primary: #7E01E0;
+      --secondary: #7800B0;
+      --accent: #FE00CE;
+      --bg: #FFFFFF;
+      --text: #000000;
+      --muted: #555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #7800B0 0%, #7E01E0 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.2; }
+    .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 24px; opacity: 0.9; }
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,0.5); }
+
+    /* Offer section */
+    .offer {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .offer h2 { font-size: 2rem; color: var(--secondary); margin-bottom: 12px; }
+    .offer .price-card {
+      display: inline-block;
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      max-width: 420px;
+      width: 100%;
+      margin: 20px auto;
+    }
+    .price-card .price { font-size: 3rem; font-weight: 800; color: var(--primary); }
+    .price-card .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-card .promo { background: var(--accent); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; display: inline-block; margin: 12px 0; }
+    .price-card ul { list-style: none; text-align: left; margin: 20px 0; }
+    .price-card ul li { padding: 8px 0; border-bottom: 1px solid #eee; }
+    .price-card ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* Preview section */
+    .preview {
+      padding: 60px 20px;
+      background: #fff;
+    }
+    .preview h2 { font-size: 2rem; color: var(--secondary); text-align: center; margin-bottom: 12px; }
+    .preview p { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
+    .preview-frame {
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .preview-frame iframe { width: 100%; height: 500px; border: none; }
+    .preview-frame .bar {
+      background: #f1f1f1;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    .preview-frame .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+    .preview-frame .url { font-size: 0.85rem; color: var(--muted); margin-left: 8px; }
+
+    /* Benefits */
+    .benefits {
+      padding: 60px 20px;
+      background: var(--bg);
+    }
+    .benefits h2 { font-size: 2rem; color: var(--secondary); text-align: center; margin-bottom: 40px; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .benefit-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .benefit-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .benefit-card h3 { font-size: 1.1rem; color: var(--secondary); margin-bottom: 8px; }
+    .benefit-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Form section */
+    .form-section {
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #7800B0 0%, #7E01E0 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .form-section h2 { font-size: 2rem; margin-bottom: 12px; }
+    .form-section p { opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+    .lead-form {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 32px;
+      border-radius: 16px;
+      text-align: left;
+    }
+    .lead-form input, .lead-form select {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .lead-form button {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lead-form button:hover { background: #d400b8; }
+    .lead-form .privacy { font-size: 0.75rem; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    /* Footer */
+    footer {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: #fff;
+      border-top: 1px solid #eee;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .preview-frame iframe { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header style="background:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.06);position:sticky;top:0;z-index:100;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="logo-adonay.png" alt="Adonay Mídia Social" style="height:44px;width:auto;border-radius:8px;" />
+        <div>
+          <strong style="color:#7E01E0;font-size:1.1rem;">Adonay Mídia Social</strong>
+          <div style="font-size:0.75rem;color:#555;">Marketing especializado no setor Pet 🐾</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank" style="color:#7E01E0;text-decoration:none;font-size:0.9rem;font-weight:600;">📸 @adonay.mkt</a>
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank" style="color:#7E01E0;text-decoration:none;font-size:0.9rem;font-weight:600;">📘 Facebook</a>
+        <a href="https://wa.me/5524998669962" target="_blank" style="background:#25d366;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:600;">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">🔥 PROMOÇÃO DE LANÇAMENTO</span>
+      <h1>Seu negócio ainda não tem um site profissional?</h1>
+      <p>Crie um site responsivo para seu Banho e Tosa por R$ 500 + mensalidade com <strong>50% de desconto nos 2 primeiros meses</strong>. Entrega em 2 semanas.</p>
+      <a href="#form" class="cta-btn">Quero meu site agora</a>
+    </div>
+  </section>
+
+  <!-- Offer -->
+  <section class="offer">
+    <div class="container">
+      <h2>A Oferta</h2>
+      <p style="color:var(--muted);max-width:600px;margin:0 auto 20px;">Tudo o que seu Banho e Tosa precisa para aparecer no Google e receber agendamentos online.</p>
+      <div class="price-card">
+        <div class="price">R$ 500 <span>pagamento único</span></div>
+        <div class="promo">50% OFF na mensalidade por 2 meses</div>
+        <ul>
+          <li>Site responsivo (mobile + desktop)</li>
+          <li>Entrega em até 2 semanas</li>
+          <li>Domínio e hospedagem inclusos</li>
+          <li>Otimizado para Google (SEO básico)</li>
+          <li>Botão de WhatsApp e agendamento</li>
+          <li>Suporte técnico incluído</li>
+        </ul>
+        <p style="font-size:0.85rem;color:var(--muted);">Após 2 meses: R$ 99,99/mês (manutenção + hospedagem)</p>
+        <a href="#form" class="cta-btn" style="margin-top:16px;">Solicitar proposta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview -->
+  <section class="preview">
+    <div class="container">
+      <h2>Veja um exemplo real</h2>
+      <p>Este é um site que criamos para um Banho e Tosa. Responsivo, moderno e otimizado para converter visitantes em clientes.</p>
+      <div class="preview-frame">
+        <div class="bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="url">adonayiamkt-design.github.io/amoreca-pet-spa</span>
+        </div>
+        <iframe src="https://adonayiamkt-design.github.io/amoreca-pet-spa" title="Exemplo de site para Banho e Tosa" loading="lazy"></iframe>
+      </div>
+      <p style="margin-top:20px;font-size:0.9rem;color:var(--muted);">* Exemplo ilustrativo. Seu site será personalizado para seu negócio.</p>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits">
+    <div class="container">
+      <h2>Por que ter um site profissional?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="icon">🔍</div>
+          <h3>Apareça no Google</h3>
+          <p>Clientes procuram "banho e tosa perto de mim" no Google. Seu site garante que eles te encontrem.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📱</div>
+          <h3>Responsivo</h3>
+          <p>Funciona perfeitamente no celular, tablet e computador. 70% dos acessos são pelo celular.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">💬</div>
+          <h3>WhatsApp integrado</h3>
+          <p>Botão de WhatsApp direto no site. O cliente clica e já fala com você.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">⚡</div>
+          <h3>Entrega rápida</h3>
+          <p>Seu site pronto em até 2 semanas. Sem complicação, sem dor de cabeça.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">💰</div>
+          <h3>Investimento acessível</h3>
+          <p>R$ 500 de entrada + mensalidade com 50% OFF nos 2 primeiros meses.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">🛡️</div>
+          <h3>Suporte incluído</h3>
+          <p>Manutenção, hospedagem e suporte técnico. Você foca no seu negócio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Quem somos -->
+  <section style="padding:60px 20px;background:#fff;">
+    <div class="container" style="max-width:800px;text-align:center;">
+      <h2 style="font-size:2rem;color:#7E01E0;margin-bottom:12px;">Quem somos</h2>
+      <p style="color:#666;max-width:600px;margin:0 auto 24px;">Somos a <strong>Adonay Mídia Social</strong>, especialistas em marketing digital para o setor pet. Transformamos marcas com tráfego pago e gestão de redes sociais, ajudando pet shops, banho e tosa e clínicas veterinárias a atrair mais clientes e profissionalizar sua presença online.</p>
+      <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:20px;">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank" style="display:flex;align-items:center;gap:8px;color:#7E01E0;text-decoration:none;font-weight:600;">
+          <span style="font-size:1.5rem;">📸</span> @adonay.mkt
+        </a>
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank" style="display:flex;align-items:center;gap:8px;color:#7E01E0;text-decoration:none;font-weight:600;">
+          <span style="font-size:1.5rem;">📘</span> Adonay Mídia Social
+        </a>
+        <a href="https://wa.me/5524998669962" target="_blank" style="display:flex;align-items:center;gap:8px;color:#7E01E0;text-decoration:none;font-weight:600;">
+          <span style="font-size:1.5rem;">💬</span> (24) 99866-9962
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="form-section" id="form">
+    <div class="container">
+      <h2>Solicite sua proposta</h2>
+      <p>Preencha o formulário e entraremos em contato em até 24h pelo WhatsApp com a proposta personalizada para seu Banho e Tosa.</p>
+      <form class="lead-form" id="leadForm" onsubmit="handleSubmit(event)">
+        <input type="text" name="nome" placeholder="Seu nome completo" required />
+        <input type="email" name="email" placeholder="Seu melhor email" required />
+        <input type="tel" name="telefone" placeholder="WhatsApp (com DDD)" required />
+        <select name="negocio" required>
+          <option value="" disabled selected>Tipo de negócio</option>
+          <option value="banho-tosa">Banho e Tosa</option>
+          <option value="pet-shop">Pet Shop</option>
+          <option value="clinica-vet">Clínica Veterinária</option>
+          <option value="outro">Outro</option>
+        </select>
+        <select name="tem_site">
+          <option value="" disabled selected>Já tem site?</option>
+          <option value="nao">Não, quero criar</option>
+          <option value="amador">Sim, mas amador</option>
+          <option value="sim">Sim, profissional</option>
+        </select>
+        <button type="submit">Quero meu site com 50% OFF</button>
+        <p class="privacy">Seus dados estão seguros. Não enviamos spam. Política de privacidade disponível na página do Facebook.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Adonay Mídia Social · Volta Redonda, RJ · <a href="https://www.instagram.com/adonay.mkt/" target="_blank">Instagram</a> · <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">Facebook</a> · WhatsApp: (24) 99866-9962</p>
+    <p style="margin-top:8px;">© 2026 Adonay Mídia Social. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data);
+      // Disparar evento Lead no Meta Pixel
+      if (typeof fbq === 'function') { fbq('track', 'Lead'); }
+      // Aqui você pode integrar com webhook, CRM ou Meta Lead Gen
+      console.log('Lead capturado:', obj);
+      alert('Obrigado! Entraremos em contato em até 24h pelo WhatsApp com a proposta personalizada para seu Banho e Tosa.');
+      form.reset();
+    }
+  </script>
+</body>
+</html>

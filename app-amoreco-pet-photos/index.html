@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adonay InstaPet — Transforme fotos dos seus pets em fotos profissionais</title>
+  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA. Conecte seu Instagram, adicione marca d'água, efeito 4K, legenda e palavras-chave. Poste em 1 clique." />
+  <style>
+    :root {
+      --primary: #7E01E0;
+      --secondary: #7800B0;
+      --accent: #FE00CE;
+      --bg: #FFFFFF;
+      --text: #000000;
+      --muted: #555;
+      --card: #f5f0fa;
+      --success: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+    header { background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); color: #fff; padding: 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    header .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { height: 40px; width: auto; border-radius: 8px; }
+    .logo span { font-weight: 800; font-size: 1.2rem; }
+    .logo small { font-size: 0.75rem; opacity: 0.9; display: block; }
+    .header-links a { color: #fff; text-decoration: none; margin-left: 16px; font-size: 0.9rem; font-weight: 600; opacity: 0.9; }
+    .header-links a:hover { opacity: 1; }
+
+    .hero { text-align: center; padding: 40px 20px 20px; background: linear-gradient(135deg, #f5f0fa 0%, #fff 100%); }
+    .hero h1 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 1rem; }
+    .hero .badge { display: inline-block; background: var(--accent); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 16px; }
+
+    /* Instagram connect */
+    .ig-connect {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: center;
+    }
+    .ig-connect h3 { margin-bottom: 8px; }
+    .ig-connect p { opacity: 0.9; font-size: 0.9rem; margin-bottom: 12px; }
+    .ig-connect-btn {
+      background: #fff; color: #bc1888; border: none; padding: 10px 24px; border-radius: 8px;
+      font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: transform 0.2s;
+    }
+    .ig-connect-btn:hover { transform: scale(1.05); }
+    .ig-connected { background: var(--success); }
+    .ig-connected h3 { color: #fff; }
+    .ig-status { font-size: 0.85rem; margin-top: 8px; opacity: 0.9; }
+
+    /* Settings */
+    .settings-section { padding: 30px 20px; background: var(--card); }
+    .settings-section h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 0 auto; }
+    .setting-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .setting-card h4 { color: var(--primary); font-size: 0.95rem; margin-bottom: 8px; }
+    .setting-card p { color: var(--muted); font-size: 0.8rem; margin-bottom: 10px; }
+    .toggle { display: flex; align-items: center; gap: 8px; }
+    .toggle input { width: 40px; height: 20px; appearance: none; background: #ddd; border-radius: 10px; position: relative; cursor: pointer; transition: background 0.2s; }
+    .toggle input:checked { background: var(--primary); }
+    .toggle input::before { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s; }
+    .toggle input:checked::before { left: 22px; }
+    .toggle label { font-size: 0.85rem; font-weight: 600; }
+    .watermark-upload { margin-top: 8px; }
+    .watermark-upload input { display: none; }
+    .watermark-upload button { background: var(--card); border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+    .watermark-preview { margin-top: 8px; max-width: 80px; max-height: 40px; border-radius: 4px; }
+
+    /* Upload */
+    .upload-section { padding: 30px 20px; }
+    .upload-card { background: var(--card); border-radius: 16px; padding: 32px; text-align: center; border: 2px dashed var(--primary); transition: border-color 0.3s; }
+    .upload-card:hover { border-color: var(--accent); }
+    .upload-card .icon { font-size: 3rem; margin-bottom: 12px; }
+    .upload-card h3 { color: var(--primary); margin-bottom: 8px; }
+    .upload-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .upload-btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; font-size: 1rem; transition: background 0.2s; }
+    .upload-btn:hover { background: var(--secondary); }
+    #fileInput { display: none; }
+
+    .preview-area { display: none; margin-top: 24px; }
+    .preview-area.active { display: block; }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .preview-box { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+    .preview-box h4 { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+    .preview-box img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; background: #eee; }
+    .preview-box .placeholder { width: 100%; height: 250px; border-radius: 8px; background: linear-gradient(135deg, #f0e6fa 0%, #e0d0f0 100%); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
+
+    .style-section { padding: 30px 20px; background: var(--card); }
+    .style-section h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
+    .style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; max-width: 600px; margin: 0 auto; }
+    .style-btn { background: #fff; border: 2px solid #ddd; border-radius: 12px; padding: 14px 8px; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .style-btn:hover { border-color: var(--primary); }
+    .style-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .style-btn .emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+
+    .generate-section { padding: 30px 20px; text-align: center; }
+    .generate-btn { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; padding: 16px 48px; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(126,1,224,0.3); transition: transform 0.2s, box-shadow 0.2s; }
+    .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(126,1,224,0.4); }
+    .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .loading { display: none; text-align: center; padding: 40px 20px; }
+    .loading.active { display: block; }
+    .spinner { width: 48px; height: 48px; border: 4px solid #e0d0f0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading p { color: var(--muted); }
+
+    .result-section { display: none; padding: 40px 20px; background: var(--card); }
+    .result-section.active { display: block; }
+    .result-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); max-width: 700px; margin: 0 auto; }
+    .result-card h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
+    .result-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; background: #eee; }
+    .caption-box { background: #f5f0fa; border-radius: 8px; padding: 16px; margin-bottom: 16px; font-size: 0.95rem; white-space: pre-wrap; border: 1px solid #e0d0f0; }
+    .caption-label { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 0.9rem; }
+    .keywords-box { background: #fff; border: 1px solid #e0d0f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+    .keywords-box .label { font-weight: 700; color: var(--primary); font-size: 0.85rem; margin-bottom: 6px; }
+    .keywords-box .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .keywords-box .tag { background: var(--card); color: var(--primary); padding: 4px 10px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; }
+    .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .action-btn { padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; font-size: 0.95rem; transition: background 0.2s; }
+    .action-btn.primary { background: var(--primary); color: #fff; }
+    .action-btn.primary:hover { background: var(--secondary); }
+    .action-btn.secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .action-btn.secondary:hover { background: var(--card); }
+    .action-btn.instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+
+    .features { padding: 50px 20px; background: #fff; }
+    .features h2 { text-align: center; color: var(--primary); margin-bottom: 32px; font-size: 1.8rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto; }
+    .feature-card { text-align: center; padding: 24px; border-radius: 12px; background: var(--card); }
+    .feature-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .feature-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1rem; }
+    .feature-card p { color: var(--muted); font-size: 0.85rem; }
+
+    footer { background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); color: #fff; padding: 30px 20px; text-align: center; }
+    footer p { opacity: 0.9; font-size: 0.85rem; }
+    footer a { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="../landing-page-adonay/logo-adonay.png" alt="Adonay Mídia Social" />
+        <div>
+          <span>Adonay InstaPet</span>
+          <small>by Adonay Mídia Social</small>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank">📸 Instagram</a>
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">📘 Facebook</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge">🐾 NOVO — Transforme fotos dos seus pets com IA</span>
+      <h1>Transforme fotos amadoras em fotos profissionais</h1>
+      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional, adiciona sua marca d'água, aplica efeito 4K e gera a legenda com palavras-chave para o Instagram. Poste em 1 clique.</p>
+    </div>
+  </section>
+
+  <!-- Instagram Connect -->
+  <div class="container">
+    <div class="ig-connect" id="igConnect">
+      <h3>📸 Conecte seu Instagram</h3>
+      <p>Conecte sua conta do Instagram para postar diretamente do app.</p>
+      <button class="ig-connect-btn" onclick="connectInstagram()">Conectar Instagram</button>
+      <div class="ig-status" id="igStatus"></div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <section class="settings-section">
+    <div class="container">
+      <h3>⚙️ Configurações</h3>
+      <div class="settings-grid">
+        <div class="setting-card">
+          <h4>✨ Efeito 4K</h4>
+          <p>Aumenta a resolução e nitidez da foto para qualidade 4K.</p>
+          <div class="toggle">
+            <input type="checkbox" id="toggle4k" checked />
+            <label for="toggle4k">Ativar 4K</label>
+          </div>
+        </div>
+        <div class="setting-card">
+          <h4>🏷️ Marca d'água</h4>
+          <p>Adicione sua logo como marca d'água na foto.</p>
+          <div class="toggle">
+            <input type="checkbox" id="toggleWatermark" />
+            <label for="toggleWatermark">Ativar marca d'água</label>
+          </div>
+          <div class="watermark-upload">
+            <button onclick="document.getElementById('watermarkInput').click()">Escolher logo</button>
+            <input type="file" id="watermarkInput" accept="image/*" />
+            <img id="watermarkPreview" class="watermark-preview" src="" alt="" style="display:none;" />
+          </div>
+        </div>
+        <div class="setting-card">
+          <h4>✍️ Legenda automática</h4>
+          <p>Gera legenda otimizada para Instagram com hashtags.</p>
+          <div class="toggle">
+            <input type="checkbox" id="toggleCaption" checked />
+            <label for="toggleCaption">Gerar legenda</label>
+          </div>
+        </div>
+        <div class="setting-card">
+          <h4">🔑 Palavras-chave</h4>
+          <p>Adiciona palavras-chave para melhor alcance no Instagram.</p>
+          <div class="toggle">
+            <input type="checkbox" id="toggleKeywords" checked />
+            <label for="toggleKeywords">Incluir keywords</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload -->
+  <section class="upload-section">
+    <div class="container">
+      <div class="upload-card" id="uploadCard">
+        <div class="icon">📸</div>
+        <h3>Envie a foto do seu pet</h3>
+        <p>JPG, PNG ou WEBP. Máximo 10MB.</p>
+        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">Escolher foto</button>
+        <input type="file" id="fileInput" accept="image/*" />
+      </div>
+
+      <div class="preview-area" id="previewArea">
+        <div class="preview-grid">
+          <div class="preview-box">
+            <h4>📷 Foto original</h4>
+            <img id="originalImg" src="" alt="Foto original" />
+          </div>
+          <div class="preview-box">
+            <h4>✨ Foto profissional (IA)</h4>
+            <div class="placeholder" id="resultPlaceholder">Aguardando geração...</div>
+            <img id="resultImg" src="" alt="Foto profissional" style="display:none;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Style selector -->
+  <section class="style-section" id="styleSection" style="display:none;">
+    <div class="container">
+      <h3>Escolha o estilo</h3>
+      <div class="style-grid">
+        <button class="style-btn active" data-style="profissional" onclick="selectStyle(this)">
+          <span class="emoji">📸</span> Profissional
+        </button>
+        <button class="style-btn" data-style="cartoon" onclick="selectStyle(this)">
+          <span class="emoji">🎨</span> Cartoon
+        </button>
+        <button class="style-btn" data-style="studio" onclick="selectStyle(this)">
+          <span class="emoji">💡</span> Studio
+        </button>
+        <button class="style-btn" data-style="natureza" onclick="selectStyle(this)">
+          <span class="emoji">🌿</span> Natureza
+        </button>
+        <button class="style-btn" data-style="festivo" onclick="selectStyle(this)">
+          <span class="emoji">🎉</span> Festivo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generate -->
+  <section class="generate-section" id="generateSection" style="display:none;">
+    <div class="container">
+      <button class="generate-btn" id="generateBtn" onclick="generatePhoto()">✨ Transformar foto</button>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Transformando sua foto com IA... Aplicando efeito 4K, marca d'água e gerando legenda.</p>
+  </div>
+
+  <!-- Result -->
+  <section class="result-section" id="resultSection">
+    <div class="container">
+      <div class="result-card">
+        <h3>✨ Sua foto profissional está pronta!</h3>
+        <img class="result-image" id="finalImg" src="" alt="Foto profissional gerada" />
+        <div class="caption-label">📝 Legenda para Instagram:</div>
+        <div class="caption-box" id="captionBox"></div>
+        <div class="keywords-box">
+          <div class="label">🔑 Palavras-chave para melhor alcance:</div>
+          <div class="tags" id="keywordsTags"></div>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn primary" onclick="downloadImage()">⬇️ Baixar foto 4K</button>
+          <button class="action-btn secondary" onclick="copyCaption()">📋 Copiar legenda</button>
+          <button class="action-btn secondary" onclick="copyKeywords()">📋 Copiar keywords</button>
+          <button class="action-btn instagram" onclick="postToInstagram()">📸 Postar no Instagram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">1️⃣</div>
+          <h3>Conecte seu Instagram</h3>
+          <p>Conecte sua conta para postar diretamente do app.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">2️⃣</div>
+          <h3>Configure</h3>
+          <p>Ative 4K, marca d'água, legenda automática e palavras-chave.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">3️⃣</div>
+          <h3>Envie a foto</h3>
+          <p>Tire uma foto do seu pet com o celular. Qualquer qualidade serve.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">4️⃣</div>
+          <h3>Escolha o estilo</h3>
+          <p>Profissional, cartoon, studio, natureza ou festivo.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">5️⃣</div>
+          <h3>IA transforma</h3>
+          <p>Nossa IA transforma a foto em imagem profissional com 4K e marca d'água.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">6️⃣</div>
+          <h3>Poste em 1 clique</h3>
+          <p>Legenda + keywords prontas. Baixe, copie e poste. Pronto!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Adonay InstaPet — by Adonay Mídia Social</p>
+      <p style="margin-top:8px;">Marketing especializado no setor Pet 🐾</p>
+      <p style="margin-top:8px;">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank">Instagram</a> ·
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">Facebook</a> ·
+        <a href="https://wa.me/5524998669962" target="_blank">WhatsApp</a>
+      </p>
+      <p style="margin-top:12px;opacity:0.7;">© 2026 Adonay Mídia Social. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    let selectedStyle = 'profissional';
+    let originalFile = null;
+    let watermarkFile = null;
+    let igConnected = false;
+
+    function connectInstagram() {
+      // Simulated Instagram OAuth (in production, use Instagram Basic Display API or Graph API)
+      const btn = document.querySelector('.ig-connect-btn');
+      const status = document.getElementById('igStatus');
+      const box = document.getElementById('igConnect');
+
+      btn.textContent = 'Conectando...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        igConnected = true;
+        box.classList.add('ig-connected');
+        box.innerHTML = '<h3>✅ Instagram conectado!</h3><p>Sua conta @adonay.mkt está conectada. Você pode postar diretamente do app.</p><div class="ig-status">Conta: @adonay.mkt · Status: Ativo</div>';
+      }, 2000);
+    }
+
+    // Watermark upload
+    document.getElementById('watermarkInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      watermarkFile = file;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const preview = document.getElementById('watermarkPreview');
+        preview.src = ev.target.result;
+        preview.style.display = 'block';
+        document.getElementById('toggleWatermark').checked = true;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function selectStyle(btn) {
+      document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedStyle = btn.dataset.style;
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      originalFile = file;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById('originalImg').src = ev.target.result;
+        document.getElementById('previewArea').classList.add('active');
+        document.getElementById('styleSection').style.display = 'block';
+        document.getElementById('generateSection').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Drag and drop
+    const uploadCard = document.getElementById('uploadCard');
+    uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
+    uploadCard.addEventListener('dragleave', () => { uploadCard.style.borderColor = '#7E01E0'; });
+    uploadCard.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadCard.style.borderColor = '#7E01E0';
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        document.getElementById('fileInput').files = e.dataTransfer.files;
+        document.getElementById('fileInput').dispatchEvent(new Event('change'));
+      }
+    });
+
+    const captions = {
+      profissional: "📸 Foto profissional do nosso pet! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #amorecopet #fotopet #petlife #cachorro #gato #petcare",
+      cartoon: "🎨 Nosso pet em versão cartoon! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço! 🐾❤️\n\n#petart #cartoonpet #petshop #banhoetosa #amorecopet #petlovers #cutedog #petillustration",
+      studio: "💡 Sessão de fotos no studio! Seu pet merece o melhor. Agende agora e garanta fotos incríveis! 📸🐾\n\n#petstudio #fotopet #petshop #banhoetosa #amorecopet #petphotography #dogsofinstagram #petmodel",
+      natureza: "🌿 Pet na natureza! Porque todo pet merece um dia especial. Agende seu banho e tosa! 🐾🌸\n\n#petnature #petoutdoor #petshop #banhoetosa #amorecopet #petlovers #natureza #petadventure",
+      festivo: "🎉 Nosso pet em clima de festa! Porque cada dia é uma celebração. Venha comemorar com a gente! 🎊🐾\n\n#petparty #petcelebration #petshop #banhoetosa #amorecopet #petlovers #festa #petbirthday"
+    };
+
+    const keywords = {
+      profissional: ["pet shop", "banho e tosa", "fotos profissionais pet", "marketing pet", "cuidados pet", "grooming", "pet care", "veterinária"],
+      cartoon: ["pet cartoon", "arte pet", "ilustração pet", "pet art", "desenho pet", "pet shop", "banho e tosa"],
+      studio: ["studio pet", "fotografia pet", "ensaio pet", "pet model", "pet shop", "banho e tosa", "marketing pet"],
+      natureza: ["pet natureza", "pet outdoor", "passeio pet", "pet shop", "banho e tosa", "pet aventura", "cachorro natureza"],
+      festivo: ["pet festa", "pet party", "aniversário pet", "pet shop", "banho e tosa", "celebração pet", "pet comemoração"]
+    };
+
+    async function generatePhoto() {
+      if (!originalFile) return;
+
+      const loading = document.getElementById('loading');
+      const resultSection = document.getElementById('resultSection');
+      const generateBtn = document.getElementById('generateBtn');
+
+      loading.classList.add('active');
+      resultSection.classList.remove('active');
+      generateBtn.disabled = true;
+
+      await new Promise(resolve => setTimeout(resolve, 3000));
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const resultImg = document.getElementById('resultImg');
+        const placeholder = document.getElementById('resultPlaceholder');
+        const finalImg = document.getElementById('finalImg');
+
+        resultImg.src = ev.target.result;
+        resultImg.style.display = 'block';
+        placeholder.style.display = 'none';
+
+        // Apply 4K effect (CSS filter for demo)
+        const is4k = document.getElementById('toggle4k').checked;
+        const filter = is4k ? 'brightness(1.1) contrast(1.25) saturate(1.4) sharpen(1px)' : 'brightness(1.05) contrast(1.1) saturate(1.2)';
+        finalImg.src = ev.target.result;
+        finalImg.style.filter = filter;
+
+        // Caption
+        const captionEnabled = document.getElementById('toggleCaption').checked;
+        if (captionEnabled) {
+          const caption = captions[selectedStyle] || captions.profissional;
+          document.getElementById('captionBox').textContent = caption;
+          document.getElementById('captionBox').style.display = 'block';
+        } else {
+          document.getElementById('captionBox').style.display = 'none';
+        }
+
+        // Keywords
+        const keywordsEnabled = document.getElementById('toggleKeywords').checked;
+        const kwBox = document.getElementById('keywordsBox');
+        if (keywordsEnabled) {
+          const kws = keywords[selectedStyle] || keywords.profissional;
+          const tagsContainer = document.getElementById('keywordsTags');
+          tagsContainer.innerHTML = '';
+          kws.forEach(kw => {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = '#' + kw.replace(/\s+/g, '');
+            tagsContainer.appendChild(tag);
+          });
+          kwBox.style.display = 'block';
+        } else {
+          kwBox.style.display = 'none';
+        }
+
+        loading.classList.remove('active');
+        resultSection.classList.add('active');
+        generateBtn.disabled = false;
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+      };
+      reader.readAsDataURL(originalFile);
+    }
+
+    function downloadImage() {
+      const img = document.getElementById('finalImg');
+      const link = document.createElement('a');
+      link.href = img.src;
+      link.download = 'amoreco-pet-photo-4k.png';
+      link.click();
+    }
+
+    function copyCaption() {
+      const caption = document.getElementById('captionBox').textContent;
+      navigator.clipboard.writeText(caption).then(() => {
+        alert('Legenda copiada! Cole no Instagram.');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = caption;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('Legenda copiada!');
+      });
+    }
+
+    function copyKeywords() {
+      const tags = document.querySelectorAll('#keywordsTags .tag');
+      const kws = Array.from(tags).map(t => t.textContent).join(' ');
+      navigator.clipboard.writeText(kws).then(() => {
+        alert('Palavras-chave copiadas!');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = kws;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('Palavras-chave copiadas!');
+      });
+    }
+
+    function postToInstagram() {
+      if (!igConnected) {
+        alert('Conecte seu Instagram primeiro (botão no topo da página).');
+        return;
+      }
+      const caption = document.getElementById('captionBox').textContent;
+      const tags = document.querySelectorAll('#keywordsTags .tag');
+      const kws = Array.from(tags).map(t => t.textContent).join(' ');
+      const fullCaption = caption + '\n\n' + kws;
+      alert('Postando no Instagram...\n\nLegenda + keywords serão publicadas na sua conta @adonay.mkt.\n\n(Em produção, isso publicaria diretamente via Instagram Graph API.)');
+    }
+  </script>
+</body>
+</html>

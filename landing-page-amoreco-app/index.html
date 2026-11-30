@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App de Fotos Profissionais para Pets | Adonay InstaPet</title>
+  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA. Gere legendas para Instagram automaticamente. Poste em 1 clique." />
+  <style>
+    :root {
+      --primary: #7E01E0;
+      --secondary: #7800B0;
+      --accent: #FE00CE;
+      --bg: #FFFFFF;
+      --text: #000000;
+      --muted: #555;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    header { background: #fff; padding: 12px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+    header .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo img { height: 40px; width: auto; border-radius: 8px; }
+    .logo span { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+    .logo small { font-size: 0.75rem; color: var(--muted); display: block; }
+    .header-links a { color: var(--primary); text-decoration: none; margin-left: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    .hero { background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); color: #fff; padding: 60px 20px; text-align: center; }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.2; }
+    .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 24px; opacity: 0.9; }
+    .hero .badge { display: inline-block; background: var(--accent); color: #fff; padding: 8px 20px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; margin-bottom: 20px; }
+    .cta-btn { display: inline-block; background: var(--accent); color: #fff; padding: 16px 40px; border-radius: 8px; font-size: 1.1rem; font-weight: 700; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(254,0,206,0.4); }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(254,0,206,0.5); }
+
+    .offer { padding: 60px 20px; text-align: center; }
+    .offer h2 { font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+    .offer .price-card { display: inline-block; background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); max-width: 420px; width: 100%; margin: 20px auto; border: 2px solid var(--primary); }
+    .price-card .price { font-size: 3rem; font-weight: 800; color: var(--primary); }
+    .price-card .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-card .promo { background: var(--accent); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; display: inline-block; margin: 12px 0; }
+    .price-card ul { list-style: none; text-align: left; margin: 20px 0; }
+    .price-card ul li { padding: 8px 0; border-bottom: 1px solid #eee; }
+    .price-card ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .demo { padding: 60px 20px; background: #f5f0fa; }
+    .demo h2 { font-size: 2rem; color: var(--primary); text-align: center; margin-bottom: 12px; }
+    .demo p { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 30px; }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 700px; margin: 0 auto; }
+    .demo-box { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
+    .demo-box h4 { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+    .demo-box .img-placeholder { width: 100%; height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .demo-box .before { background: linear-gradient(135deg, #ddd 0%, #bbb 100%); }
+    .demo-box .after { background: linear-gradient(135deg, #f0e6fa 0%, #e0d0f0 100%); }
+    .demo-box .label { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+    .benefits { padding: 60px 20px; background: #fff; }
+    .benefits h2 { font-size: 2rem; color: var(--primary); text-align: center; margin-bottom: 40px; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+    .benefit-card { background: var(--card); padding: 24px; border-radius: 12px; text-align: center; }
+    .benefit-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .benefit-card h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; }
+    .benefit-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .form-section { padding: 60px 20px; background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); color: #fff; text-align: center; }
+    .form-section h2 { font-size: 2rem; margin-bottom: 12px; }
+    .form-section p { opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+    .lead-form { max-width: 480px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 16px; text-align: left; }
+    .lead-form input, .lead-form select { width: 100%; padding: 12px 16px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; color: var(--text); }
+    .lead-form button { width: 100%; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .lead-form button:hover { background: #d400b8; }
+    .lead-form .privacy { font-size: 0.75rem; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    .about { padding: 50px 20px; background: #fff; }
+    .about .container { max-width: 800px; text-align: center; }
+    .about h2 { font-size: 2rem; color: var(--primary); margin-bottom: 12px; }
+    .about p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; }
+    .about .links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
+    .about .links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    footer { padding: 30px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; background: #fff; border-top: 1px solid #eee; }
+    footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="../landing-page-adonay/logo-adonay.png" alt="Adonay Mídia Social" />
+        <div>
+          <span>Adonay InstaPet</span>
+          <small>by Adonay Mídia Social</small>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank">📸 Instagram</a>
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">📘 Facebook</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge">🐾 NOVO — Fotos profissionais para pets com IA</span>
+      <h1>Transforme fotos amadoras em fotos profissionais</h1>
+      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional e gera a legenda para o Instagram. Poste em 1 clique.</p>
+      <a href="#form" class="cta-btn">Quero testar grátis</a>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="container">
+      <h2>A Oferta</h2>
+      <p style="color:var(--muted);max-width:600px;margin:0 auto 20px;">Transforme fotos dos seus pets em fotos profissionais com IA. Gere legendas automaticamente. Poste no Instagram em 1 clique.</p>
+      <div class="price-card">
+        <div class="price">R$ 49,90 <span>/mês</span></div>
+        <div class="promo">7 dias grátis para testar</div>
+        <ul>
+          <li>Transformação de fotos com IA</li>
+          <li>5 estilos: Profissional, Cartoon, Studio, Natureza, Festivo</li>
+          <li>Legenda automática para Instagram</li>
+          <li>Hashtags relevantes incluídas</li>
+          <li>Download em alta resolução</li>
+          <li>Posts ilimitados</li>
+        </ul>
+        <p style="font-size:0.85rem;color:var(--muted);">Sem compromisso. Cancele quando quiser.</p>
+        <a href="#form" class="cta-btn" style="margin-top:16px;">Testar grátis por 7 dias</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="container">
+      <h2>Veja o antes e depois</h2>
+      <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
+      <div class="demo-grid">
+        <div class="demo-box">
+          <h4>📷 Antes</h4>
+          <img src="foto-pet-exemplo.jpg" alt="Foto original do pet" style="width:100%;height:200px;object-fit:cover;border-radius:8px;" />
+          <p class="label">Foto tirada com celular</p>
+        </div>
+        <div class="demo-box">
+          <h4>✨ Depois</h4>
+          <div style="position:relative;width:100%;height:200px;border-radius:8px;overflow:hidden;">
+            <img src="foto-pet-exemplo.jpg" alt="Foto profissional do pet" style="width:100%;height:100%;object-fit:cover;filter:brightness(1.1) contrast(1.2) saturate(1.3);" />
+            <img src="logo-adonay.png" alt="Marca d'água" style="position:absolute;bottom:8px;right:8px;height:28px;opacity:0.7;border-radius:4px;" />
+          </div>
+          <p class="label">Foto profissional com IA + marca d'água</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="container">
+      <h2>Por que usar o Amoreco Pet Photos?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="icon">📸</div>
+          <h3>Fotos profissionais</h3>
+          <p>Transforme fotos amadoras em imagens profissionais com IA. Seu pet merece o melhor.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">✍️</div>
+          <h3>Legenda automática</h3>
+          <p>Geramos legendas otimizadas para Instagram com hashtags relevantes. Economize tempo.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">⚡</div>
+          <h3>Em segundos</h3>
+          <p>De foto a post profissional em menos de 1 minuto. Sem complicação.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📱</div>
+          <h3>Poste em 1 clique</h3>
+          <p>Baixe a foto, copie a legenda e poste no Instagram. Pronto!</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">🎨</div>
+          <h3>5 estilos</h3>
+          <p>Profissional, cartoon, studio, natureza ou festivo. Varie seu conteúdo.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">💰</div>
+          <h3>Acessível</h3>
+          <p>R$ 49,90/mês com 7 dias grátis. Sem compromisso. Cancele quando quiser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="form">
+    <div class="container">
+      <h2>Teste grátis por 7 dias</h2>
+      <p>Preencha o formulário e receba acesso ao app + suporte para configurar.</p>
+      <form class="lead-form" id="leadForm" onsubmit="handleSubmit(event)">
+        <input type="text" name="nome" placeholder="Seu nome completo" required />
+        <input type="email" name="email" placeholder="Seu melhor email" required />
+        <input type="tel" name="telefone" placeholder="WhatsApp (com DDD)" required />
+        <select name="negocio" required>
+          <option value="" disabled selected>Tipo de negócio</option>
+          <option value="banho-tosa">Banho e Tosa</option>
+          <option value="pet-shop">Pet Shop</option>
+          <option value="clinica-vet">Clínica Veterinária</option>
+          <option value="outro">Outro</option>
+        </select>
+        <select name="instagram">
+          <option value="" disabled selected>Tem Instagram?</option>
+          <option value="sim-ativo">Sim, posta regularmente</option>
+          <option value="sim-raro">Sim, mas raramente</option>
+          <option value="nao">Não tenho</option>
+        </select>
+        <button type="submit">Quero testar grátis</button>
+        <p class="privacy">Seus dados estão seguros. Não enviamos spam.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <h2>Quem somos</h2>
+      <p>Somos a <strong>Adonay Mídia Social</strong>, especialistas em marketing digital para o setor pet. Criamos soluções que ajudam pet shops, banho e tosa e clínicas veterinárias a atrair mais clientes e profissionalizar sua presença online.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/adonay.mkt/" target="_blank">📸 @adonay.mkt</a>
+        <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">📘 Facebook</a>
+        <a href="https://wa.me/5524998669962" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Adonay InstaPet — by Adonay Mídia Social</p>
+    <p style="margin-top:8px;">Marketing especializado no setor Pet 🐾</p>
+    <p style="margin-top:8px;">
+      <a href="https://www.instagram.com/adonay.mkt/" target="_blank">Instagram</a> ·
+      <a href="https://www.facebook.com/Adonaymidiasocial" target="_blank">Facebook</a> ·
+      <a href="https://wa.me/5524998669962" target="_blank">WhatsApp</a>
+    </p>
+    <p style="margin-top:12px;opacity:0.7;">© 2026 Adonay Mídia Social. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data);
+      console.log('Lead capturado:', obj);
+      alert('Obrigado! Entraremos em contato em até 24h pelo WhatsApp para liberar seu acesso ao Amoreco Pet Photos.');
+      form.reset();
+    }
+  </script>
+</body>
+</html>
