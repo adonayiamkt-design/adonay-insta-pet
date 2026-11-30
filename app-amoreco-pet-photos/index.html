@@ -35,21 +35,10 @@
     .hero .badge { display: inline-block; background: var(--accent); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 16px; }
 
     /* Instagram connect */
-    .ig-connect {
-      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      color: #fff;
-      padding: 20px;
-      border-radius: 12px;
-      margin: 20px auto;
-      max-width: 600px;
-      text-align: center;
-    }
+    .ig-connect { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; padding: 20px; border-radius: 12px; margin: 20px auto; max-width: 600px; text-align: center; }
     .ig-connect h3 { margin-bottom: 8px; }
     .ig-connect p { opacity: 0.9; font-size: 0.9rem; margin-bottom: 12px; }
-    .ig-connect-btn {
-      background: #fff; color: #bc1888; border: none; padding: 10px 24px; border-radius: 8px;
-      font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: transform 0.2s;
-    }
+    .ig-connect-btn { background: #fff; color: #bc1888; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: transform 0.2s; }
     .ig-connect-btn:hover { transform: scale(1.05); }
     .ig-connected { background: var(--success); }
     .ig-connected h3 { color: #fff; }
@@ -89,7 +78,7 @@
     .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     .preview-box { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; }
     .preview-box h4 { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-    .preview-box img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; background: #eee; }
+    .preview-box img { width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 8px; background: #eee; }
     .preview-box .placeholder { width: 100%; height: 250px; border-radius: 8px; background: linear-gradient(135deg, #f0e6fa 0%, #e0d0f0 100%); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
 
     .style-section { padding: 30px 20px; background: var(--card); }
@@ -115,9 +104,11 @@
     .result-section.active { display: block; }
     .result-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); max-width: 700px; margin: 0 auto; }
     .result-card h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
-    .result-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; background: #eee; }
-    .caption-box { background: #f5f0fa; border-radius: 8px; padding: 16px; margin-bottom: 16px; font-size: 0.95rem; white-space: pre-wrap; border: 1px solid #e0d0f0; }
+    .result-image-wrapper { position: relative; display: inline-block; width: 100%; }
+    .result-image { width: 100%; height: auto; max-height: 500px; object-fit: contain; border-radius: 12px; margin-bottom: 16px; background: #eee; display: block; }
+    .watermark-overlay { position: absolute; bottom: 24px; right: 24px; max-height: 40px; max-width: 120px; opacity: 0.8; border-radius: 4px; pointer-events: none; }
     .caption-label { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 0.9rem; }
+    .caption-box { background: #f5f0fa; border-radius: 8px; padding: 16px; margin-bottom: 16px; font-size: 0.95rem; white-space: pre-wrap; border: 1px solid #e0d0f0; }
     .keywords-box { background: #fff; border: 1px solid #e0d0f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; }
     .keywords-box .label { font-weight: 700; color: var(--primary); font-size: 0.85rem; margin-bottom: 6px; }
     .keywords-box .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -171,7 +162,7 @@
     <div class="container">
       <span class="badge">🐾 NOVO — Transforme fotos dos seus pets com IA</span>
       <h1>Transforme fotos amadoras em fotos profissionais</h1>
-      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional, adiciona sua marca d'água, aplica efeito 4K e gera a legenda com palavras-chave para o Instagram. Poste em 1 clique.</p>
+      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional com efeito 4K, adiciona sua marca d'água e gera a legenda com palavras-chave para o Instagram. Poste em 1 clique.</p>
     </div>
   </section>
 
@@ -202,13 +193,13 @@
           <h4>🏷️ Marca d'água</h4>
           <p>Adicione sua logo como marca d'água na foto.</p>
           <div class="toggle">
-            <input type="checkbox" id="toggleWatermark" />
+            <input type="checkbox" id="toggleWatermark" checked />
             <label for="toggleWatermark">Ativar marca d'água</label>
           </div>
           <div class="watermark-upload">
             <button onclick="document.getElementById('watermarkInput').click()">Escolher logo</button>
             <input type="file" id="watermarkInput" accept="image/*" />
-            <img id="watermarkPreview" class="watermark-preview" src="" alt="" style="display:none;" />
+            <img id="watermarkPreview" class="watermark-preview" src="../landing-page-adonay/logo-adonay.png" alt="Logo Adonay" style="display:block;" />
           </div>
         </div>
         <div class="setting-card">
@@ -220,7 +211,7 @@
           </div>
         </div>
         <div class="setting-card">
-          <h4">🔑 Palavras-chave</h4>
+          <h4>🔑 Palavras-chave</h4>
           <p>Adiciona palavras-chave para melhor alcance no Instagram.</p>
           <div class="toggle">
             <input type="checkbox" id="toggleKeywords" checked />
@@ -267,7 +258,7 @@
           <span class="emoji">📸</span> Profissional
         </button>
         <button class="style-btn" data-style="cartoon" onclick="selectStyle(this)">
-          <span class="emoji">🎨</span> Cartoon
+          <span class="emoji">🎨</span> Cartoon 3D
         </button>
         <button class="style-btn" data-style="studio" onclick="selectStyle(this)">
           <span class="emoji">💡</span> Studio
@@ -292,7 +283,7 @@
   <!-- Loading -->
   <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p>Transformando sua foto com IA... Aplicando efeito 4K, marca d'água e gerando legenda.</p>
+    <p>Transformando sua foto com IA... Aplicando estilo, efeito 4K, marca d'água e gerando legenda.</p>
   </div>
 
   <!-- Result -->
@@ -300,10 +291,13 @@
     <div class="container">
       <div class="result-card">
         <h3>✨ Sua foto profissional está pronta!</h3>
-        <img class="result-image" id="finalImg" src="" alt="Foto profissional gerada" />
+        <div class="result-image-wrapper">
+          <img class="result-image" id="finalImg" src="" alt="Foto profissional gerada" />
+          <img class="watermark-overlay" id="watermarkOverlay" src="" alt="Marca d'água" style="display:none;" />
+        </div>
         <div class="caption-label">📝 Legenda para Instagram:</div>
         <div class="caption-box" id="captionBox"></div>
-        <div class="keywords-box">
+        <div class="keywords-box" id="keywordsBox">
           <div class="label">🔑 Palavras-chave para melhor alcance:</div>
           <div class="tags" id="keywordsTags"></div>
         </div>
@@ -340,7 +334,7 @@
         <div class="feature-card">
           <div class="icon">4️⃣</div>
           <h3>Escolha o estilo</h3>
-          <p>Profissional, cartoon, studio, natureza ou festivo.</p>
+          <p>Profissional, Cartoon 3D, Studio, Natureza ou Festivo.</p>
         </div>
         <div class="feature-card">
           <div class="icon">5️⃣</div>
@@ -376,14 +370,10 @@
     let igConnected = false;
 
     function connectInstagram() {
-      // Simulated Instagram OAuth (in production, use Instagram Basic Display API or Graph API)
       const btn = document.querySelector('.ig-connect-btn');
-      const status = document.getElementById('igStatus');
       const box = document.getElementById('igConnect');
-
       btn.textContent = 'Conectando...';
       btn.disabled = true;
-
       setTimeout(() => {
         igConnected = true;
         box.classList.add('ig-connected');
@@ -391,7 +381,6 @@
       }, 2000);
     }
 
-    // Watermark upload
     document.getElementById('watermarkInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -426,7 +415,6 @@
       reader.readAsDataURL(file);
     });
 
-    // Drag and drop
     const uploadCard = document.getElementById('uploadCard');
     uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
     uploadCard.addEventListener('dragleave', () => { uploadCard.style.borderColor = '#7E01E0'; });
@@ -440,20 +428,37 @@
       }
     });
 
+    // CSS filters for each style (simulating different AI styles)
+    const styleFilters = {
+      profissional: 'brightness(1.05) contrast(1.15) saturate(1.1)',
+      cartoon: 'brightness(1.2) contrast(1.4) saturate(1.8) hue-rotate(10deg)',
+      studio: 'brightness(1.15) contrast(1.3) saturate(0.9) grayscale(0.1)',
+      natureza: 'brightness(1.1) contrast(1.05) saturate(1.3) hue-rotate(-5deg)',
+      festivo: 'brightness(1.15) contrast(1.2) saturate(1.6) hue-rotate(20deg)'
+    };
+
+    const styleNames = {
+      profissional: 'Profissional',
+      cartoon: 'Cartoon 3D (Pixar)',
+      studio: 'Studio',
+      natureza: 'Natureza',
+      festivo: 'Festivo'
+    };
+
     const captions = {
       profissional: "📸 Foto profissional do nosso pet! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #amorecopet #fotopet #petlife #cachorro #gato #petcare",
-      cartoon: "🎨 Nosso pet em versão cartoon! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço! 🐾❤️\n\n#petart #cartoonpet #petshop #banhoetosa #amorecopet #petlovers #cutedog #petillustration",
-      studio: "💡 Sessão de fotos no studio! Seu pet merece o melhor. Agende agora e garanta fotos incríveis! 📸🐾\n\n#petstudio #fotopet #petshop #banhoetosa #amorecopet #petphotography #dogsofinstagram #petmodel",
-      natureza: "🌿 Pet na natureza! Porque todo pet merece um dia especial. Agende seu banho e tosa! 🐾🌸\n\n#petnature #petoutdoor #petshop #banhoetosa #amorecopet #petlovers #natureza #petadventure",
-      festivo: "🎉 Nosso pet em clima de festa! Porque cada dia é uma celebração. Venha comemorar com a gente! 🎊🐾\n\n#petparty #petcelebration #petshop #banhoetosa #amorecopet #petlovers #festa #petbirthday"
+      cartoon: "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #amorecopet #petlovers #cutedog #petillustration #3dpet",
+      studio: "💡 Sessão de fotos no studio! Seu pet merece o melhor. Agende agora e garanta fotos incríveis! 📸🐾\n\n#petstudio #fotopet #petshop #banhoetosa #amorecopet #petphotography #dogsofinstagram #petmodel #studio",
+      natureza: "🌿 Pet na natureza! Porque todo pet merece um dia especial. Agende seu banho e tosa! 🐾🌸\n\n#petnature #petoutdoor #petshop #banhoetosa #amorecopet #petlovers #natureza #petadventure #outdoorpet",
+      festivo: "🎉 Nosso pet em clima de festa! Porque cada dia é uma celebração. Venha comemorar com a gente! 🎊🐾\n\n#petparty #petcelebration #petshop #banhoetosa #amorecopet #petlovers #festa #petbirthday #celebration"
     };
 
     const keywords = {
       profissional: ["pet shop", "banho e tosa", "fotos profissionais pet", "marketing pet", "cuidados pet", "grooming", "pet care", "veterinária"],
-      cartoon: ["pet cartoon", "arte pet", "ilustração pet", "pet art", "desenho pet", "pet shop", "banho e tosa"],
-      studio: ["studio pet", "fotografia pet", "ensaio pet", "pet model", "pet shop", "banho e tosa", "marketing pet"],
-      natureza: ["pet natureza", "pet outdoor", "passeio pet", "pet shop", "banho e tosa", "pet aventura", "cachorro natureza"],
-      festivo: ["pet festa", "pet party", "aniversário pet", "pet shop", "banho e tosa", "celebração pet", "pet comemoração"]
+      cartoon: ["pet cartoon", "pixar 3d", "arte pet", "ilustração pet", "pet art", "pet shop", "banho e tosa", "3d pet"],
+      studio: ["studio pet", "fotografia pet", "ensaio pet", "pet model", "pet shop", "banho e tosa", "marketing pet", "pet studio"],
+      natureza: ["pet natureza", "pet outdoor", "passeio pet", "pet shop", "banho e tosa", "pet aventura", "cachorro natureza", "pet outdoor"],
+      festivo: ["pet festa", "pet party", "aniversário pet", "pet shop", "banho e tosa", "celebração pet", "pet comemoração", "pet birthday"]
     };
 
     async function generatePhoto() {
@@ -467,40 +472,54 @@
       resultSection.classList.remove('active');
       generateBtn.disabled = true;
 
-      await new Promise(resolve => setTimeout(resolve, 3000));
+      await new Promise(resolve => setTimeout(resolve, 2500));
 
       const reader = new FileReader();
       reader.onload = function(ev) {
         const resultImg = document.getElementById('resultImg');
         const placeholder = document.getElementById('resultPlaceholder');
         const finalImg = document.getElementById('finalImg');
+        const watermarkOverlay = document.getElementById('watermarkOverlay');
 
         resultImg.src = ev.target.result;
         resultImg.style.display = 'block';
+        resultImg.style.objectFit = 'contain';
         placeholder.style.display = 'none';
 
-        // Apply 4K effect (CSS filter for demo)
+        // Apply style filter
         const is4k = document.getElementById('toggle4k').checked;
-        const filter = is4k ? 'brightness(1.1) contrast(1.25) saturate(1.4) sharpen(1px)' : 'brightness(1.05) contrast(1.1) saturate(1.2)';
+        const baseFilter = styleFilters[selectedStyle] || styleFilters.profissional;
+        const filter4k = is4k ? ' brightness(1.05) contrast(1.1) saturate(1.15)' : '';
         finalImg.src = ev.target.result;
-        finalImg.style.filter = filter;
+        finalImg.style.filter = baseFilter + filter4k;
+        finalImg.style.objectFit = 'contain';
+
+        // Watermark
+        const wmEnabled = document.getElementById('toggleWatermark').checked;
+        const wmPreview = document.getElementById('watermarkPreview');
+        if (wmEnabled && wmPreview.src && wmPreview.src !== window.location.href) {
+          watermarkOverlay.src = wmPreview.src;
+          watermarkOverlay.style.display = 'block';
+        } else {
+          watermarkOverlay.style.display = 'none';
+        }
 
         // Caption
         const captionEnabled = document.getElementById('toggleCaption').checked;
+        const captionBox = document.getElementById('captionBox');
         if (captionEnabled) {
-          const caption = captions[selectedStyle] || captions.profissional;
-          document.getElementById('captionBox').textContent = caption;
-          document.getElementById('captionBox').style.display = 'block';
+          captionBox.textContent = captions[selectedStyle] || captions.profissional;
+          captionBox.style.display = 'block';
         } else {
-          document.getElementById('captionBox').style.display = 'none';
+          captionBox.style.display = 'none';
         }
 
         // Keywords
         const keywordsEnabled = document.getElementById('toggleKeywords').checked;
         const kwBox = document.getElementById('keywordsBox');
+        const tagsContainer = document.getElementById('keywordsTags');
         if (keywordsEnabled) {
           const kws = keywords[selectedStyle] || keywords.profissional;
-          const tagsContainer = document.getElementById('keywordsTags');
           tagsContainer.innerHTML = '';
           kws.forEach(kw => {
             const tag = document.createElement('span');
@@ -525,7 +544,7 @@
       const img = document.getElementById('finalImg');
       const link = document.createElement('a');
       link.href = img.src;
-      link.download = 'amoreco-pet-photo-4k.png';
+      link.download = 'adonay-instapet-' + selectedStyle + '-4k.png';
       link.click();
     }
 
