@@ -510,55 +510,96 @@
       });
     }
 
-    // Aplica o visual 4K ou Cartoon Pixar 3D nos pixels da própria foto enviada
-    function gradePixels(ctx, w, h, style) {
+    // Efeito 4K: nitidez, contraste e cores vivas na própria foto
+    function grade4k(ctx, w, h) {
       let imgData;
-      try { imgData = ctx.getImageData(0, 0, w, h); }
-      catch (e) { return; } // fallback silencioso (canvas bloqueado)
+      try { imgData = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
       const d = imgData.data;
-
-      if (style === 'pixar3d') {
-        const step = 12; // posterização suave = aspecto cartoon/3D
-        for (let i = 0; i < d.length; i += 4) {
-          let r = d[i], g = d[i + 1], b = d[i + 2];
-          r = (r - 128) * 1.16 + 134;
-          g = (g - 128) * 1.16 + 132;
-          b = (b - 128) * 1.16 + 130;
-          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-          r = gray + (r - gray) * 1.45 + 6;
-          g = gray + (g - gray) * 1.45 + 2;
-          b = gray + (b - gray) * 1.45 - 4;
-          r = Math.round(clamp255(r) / step) * step;
-          g = Math.round(clamp255(g) / step) * step;
-          b = Math.round(clamp255(b) / step) * step;
-          d[i] = clamp255(r); d[i + 1] = clamp255(g); d[i + 2] = clamp255(b);
-        }
-      } else {
-        for (let i = 0; i < d.length; i += 4) {
-          let r = d[i], g = d[i + 1], b = d[i + 2];
-          r = (r - 128) * 1.12 + 132;
-          g = (g - 128) * 1.12 + 131;
-          b = (b - 128) * 1.12 + 130;
-          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-          r = gray + (r - gray) * 1.28;
-          g = gray + (g - gray) * 1.28;
-          b = gray + (b - gray) * 1.28;
-          d[i] = clamp255(r); d[i + 1] = clamp255(g); d[i + 2] = clamp255(b);
-        }
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        r = (r - 128) * 1.12 + 132;
+        g = (g - 128) * 1.12 + 131;
+        b = (b - 128) * 1.12 + 130;
+        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = gray + (r - gray) * 1.28;
+        g = gray + (g - gray) * 1.28;
+        b = gray + (b - gray) * 1.28;
+        d[i] = clamp255(r); d[i + 1] = clamp255(g); d[i + 2] = clamp255(b);
       }
       ctx.putImageData(imgData, 0, 0);
     }
 
-    // Suaviza a foto (base do efeito 3D): reduz e amplia com alta suavização
-    function smoothedCopy(img, maxSide) {
-      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    // Efeito Cartoon Pixar 3D: suaviza, chapa as cores e desenha contornos (desenho animado)
+    function cartoonize(img, maxSide) {
+      const natW = img.naturalWidth, natH = img.naturalHeight;
+      const scale = Math.min(1, maxSide / Math.max(natW, natH));
+      const W = Math.max(1, Math.round(natW * scale));
+      const H = Math.max(1, Math.round(natH * scale));
+
+      // 1) reduz a foto: remove textura de pelo e deixa as formas limpas
+      const small = document.createElement('canvas');
+      const s2 = Math.min(1, 700 / Math.max(W, H));
+      small.width = Math.max(1, Math.round(W * s2));
+      small.height = Math.max(1, Math.round(H * s2));
+      const sctx = small.getContext('2d');
+      sctx.imageSmoothingEnabled = true;
+      sctx.imageSmoothingQuality = 'high';
+      sctx.drawImage(img, 0, 0, small.width, small.height);
+
+      // 2) cores chapadas e vivas (estilo desenho/3D)
+      const sid = sctx.getImageData(0, 0, small.width, small.height);
+      const sd = sid.data;
+      const STEP = 30;
+      for (let i = 0; i < sd.length; i += 4) {
+        let r = sd[i], g = sd[i + 1], b = sd[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = lum + (r - lum) * 2.0 + 6;
+        g = lum + (g - lum) * 2.0 + 2;
+        b = lum + (b - lum) * 2.0 - 6;
+        r = (r - 128) * 1.15 + 130;
+        g = (g - 128) * 1.15 + 128;
+        b = (b - 128) * 1.15 + 124;
+        sd[i] = clamp255(Math.round(clamp255(r) / STEP) * STEP);
+        sd[i + 1] = clamp255(Math.round(clamp255(g) / STEP) * STEP);
+        sd[i + 2] = clamp255(Math.round(clamp255(b) / STEP) * STEP);
+      }
+      sctx.putImageData(sid, 0, 0);
+
+      // 3) amplia de volta para a resolução final
       const c = document.createElement('canvas');
-      c.width = Math.max(1, Math.round(img.naturalWidth * scale));
-      c.height = Math.max(1, Math.round(img.naturalHeight * scale));
-      const cx = c.getContext('2d');
-      cx.imageSmoothingEnabled = true;
-      cx.imageSmoothingQuality = 'high';
-      cx.drawImage(img, 0, 0, c.width, c.height);
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(small, 0, 0, W, H);
+
+      // 4) contorno de desenho animado nas divisas das cores
+      let id;
+      try { id = ctx.getImageData(0, 0, W, H); } catch (e) { return c; }
+      const d = id.data;
+      const gray = new Uint8Array(W * H);
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        gray[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      }
+      for (let y = 1; y < H - 1; y++) {
+        const row = y * W;
+        for (let x = 1; x < W - 1; x++) {
+          const i = row + x;
+          const gx = -gray[i - W - 1] - 2 * gray[i - 1] - gray[i + W - 1]
+                   + gray[i - W + 1] + 2 * gray[i + 1] + gray[i + W + 1];
+          const gy = -gray[i - W - 1] - 2 * gray[i - W] - gray[i - W + 1]
+                   + gray[i + W - 1] + 2 * gray[i + W] + gray[i + W + 1];
+          const m = Math.abs(gx) + Math.abs(gy);
+          if (m > 32) {
+            const j = i * 4;
+            const k = Math.max(0.35, 1 - m / 300); // traço suave
+            d[j] = d[j] * k;
+            d[j + 1] = d[j + 1] * k * 0.9;
+            d[j + 2] = d[j + 2] * k * 0.8;
+          }
+        }
+      }
+      ctx.putImageData(id, 0, 0);
       return c;
     }
 
@@ -576,13 +617,13 @@
       ctx.imageSmoothingQuality = 'high';
 
       if (style === 'pixar3d') {
-        // 1) suaviza, 2) desenha ampliado, 3) dá acabamento 3D nos pixels
-        const smooth = smoothedCopy(img, 900);
-        ctx.drawImage(smooth, 0, 0, canvas.width, canvas.height);
+        const work = Math.min(2000, Math.round(Math.max(canvas.width, canvas.height)));
+        const cartoon = cartoonize(img, work);
+        ctx.drawImage(cartoon, 0, 0, canvas.width, canvas.height);
       } else {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        grade4k(ctx, canvas.width, canvas.height);
       }
-      gradePixels(ctx, canvas.width, canvas.height, style);
       return ctx;
     }
 
