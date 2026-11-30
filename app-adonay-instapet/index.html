@@ -119,10 +119,16 @@
     .example-section { padding: 40px 20px; background: #fff; }
     .example-section h2 { text-align: center; color: var(--primary); margin-bottom: 8px; font-size: 1.6rem; }
     .example-section p { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 0.9rem; }
+    .example-group { margin-bottom: 36px; }
+    .example-group:last-child { margin-bottom: 0; }
+    .example-title { text-align: center; color: var(--primary); font-size: 1.15rem; margin-bottom: 14px; }
     .example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 0 auto; }
     .example-box { background: var(--card); border-radius: 12px; padding: 12px; text-align: center; }
     .example-box h4 { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-    .example-box img { width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 8px; background: #eee; }
+    .example-frame { height: 320px; background: #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .example-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .example-img-wrap { position: relative; }
+    .example-frame .example-watermark { position: absolute; bottom: 8px; right: 8px; height: 30px; width: auto; max-height: 30px; max-width: 45%; object-fit: contain; opacity: 0.92; border-radius: 4px; }
     .example-box .label { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
 
     .features { padding: 50px 20px; background: #fff; }
@@ -175,19 +181,46 @@
     <div class="container">
       <h2>Veja o antes e depois</h2>
       <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
-      <div class="example-grid">
-        <div class="example-box">
-          <h4>📷 Antes — 4K</h4>
-          <img src="foto-exemplo-4k.jpg" alt="Foto original do pet" />
-          <p class="label">Foto tirada com celular</p>
-        </div>
-        <div class="example-box">
-          <h4>✨ Depois — Efeito 4K</h4>
-          <div style="position:relative;">
-            <img src="foto-exemplo-4k-depois.jpg" alt="Foto profissional efeito 4K" />
-            <img src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" style="position:absolute;bottom:8px;right:8px;height:32px;opacity:0.85;border-radius:4px;" />
+
+      <div class="example-group">
+        <h3 class="example-title">✨ Efeito 4K</h3>
+        <div class="example-grid">
+          <div class="example-box">
+            <h4>📷 Antes — sem 4K</h4>
+            <div class="example-frame">
+              <img src="exemplo-antes-sem-4k.jpg" alt="Foto original do pet sem efeito 4K" />
+            </div>
+            <p class="label">Foto tirada com celular</p>
           </div>
-          <p class="label">Foto profissional com IA + marca d'água Adonay</p>
+          <div class="example-box">
+            <h4>✨ Depois — com 4K</h4>
+            <div class="example-frame example-img-wrap">
+              <img src="exemplo-depois-4k.png" alt="Foto profissional do pet com efeito 4K" />
+              <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
+            </div>
+            <p class="label">Foto profissional 4K + marca d'água Adonay</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-group">
+        <h3 class="example-title">🎨 Cartoon Pixar 3D</h3>
+        <div class="example-grid">
+          <div class="example-box">
+            <h4>📷 Antes — sem 3D</h4>
+            <div class="example-frame">
+              <img src="foto-original.jpg" alt="Foto original do pet sem efeito 3D" />
+            </div>
+            <p class="label">Foto tirada com celular</p>
+          </div>
+          <div class="example-box">
+            <h4>🎨 Depois — com 3D Pixar</h4>
+            <div class="example-frame example-img-wrap">
+              <img src="foto-pixar3d.png" alt="Foto do pet em estilo Cartoon Pixar 3D" />
+              <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
+            </div>
+            <p class="label">Estilo Cartoon Pixar 3D + marca d'água Adonay</p>
+          </div>
         </div>
       </div>
     </div>
@@ -255,7 +288,7 @@
       <div class="upload-card" id="uploadCard">
         <div class="icon">📸</div>
         <h3>Envie a foto do seu pet</h3>
-        <p>JPG, PNG ou WEBP. Máximo 10MB.</p>
+        <p>JPG, PNG ou WEBP. Máximo 10MB.<br />A foto que você enviar é a foto que será transformada.</p>
         <button class="upload-btn" onclick="document.getElementById('fileInput').click()">Escolher foto</button>
         <input type="file" id="fileInput" accept="image/*" />
       </div>
@@ -418,11 +451,16 @@
       document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedStyle = btn.dataset.style;
+      renderPreview();
     }
 
     document.getElementById('fileInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Envie uma imagem (JPG, PNG ou WEBP).');
+        return;
+      }
       originalFile = file;
       const reader = new FileReader();
       reader.onload = function(ev) {
@@ -430,6 +468,7 @@
         document.getElementById('previewArea').classList.add('active');
         document.getElementById('styleSection').style.display = 'block';
         document.getElementById('generateSection').style.display = 'block';
+        renderPreview();
       };
       reader.readAsDataURL(file);
     });
@@ -457,6 +496,131 @@
       'pixar3d': ["pet cartoon", "pixar 3d", "arte pet", "ilustração pet", "pet art", "pet shop", "banho e tosa", "3d pet", "pixar pet", "cartoon pet", "agendar banho e tosa", "pet shop perto de mim"]
     };
 
+    /* ---------- Motor de transformação (sempre a foto enviada) ---------- */
+    function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Formato de imagem não suportado. Envie JPG, PNG ou WEBP.')); };
+        img.src = url;
+      });
+    }
+
+    // Aplica o visual 4K ou Cartoon Pixar 3D nos pixels da própria foto enviada
+    function gradePixels(ctx, w, h, style) {
+      let imgData;
+      try { imgData = ctx.getImageData(0, 0, w, h); }
+      catch (e) { return; } // fallback silencioso (canvas bloqueado)
+      const d = imgData.data;
+
+      if (style === 'pixar3d') {
+        const step = 12; // posterização suave = aspecto cartoon/3D
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          r = (r - 128) * 1.16 + 134;
+          g = (g - 128) * 1.16 + 132;
+          b = (b - 128) * 1.16 + 130;
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = gray + (r - gray) * 1.45 + 6;
+          g = gray + (g - gray) * 1.45 + 2;
+          b = gray + (b - gray) * 1.45 - 4;
+          r = Math.round(clamp255(r) / step) * step;
+          g = Math.round(clamp255(g) / step) * step;
+          b = Math.round(clamp255(b) / step) * step;
+          d[i] = clamp255(r); d[i + 1] = clamp255(g); d[i + 2] = clamp255(b);
+        }
+      } else {
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          r = (r - 128) * 1.12 + 132;
+          g = (g - 128) * 1.12 + 131;
+          b = (b - 128) * 1.12 + 130;
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = gray + (r - gray) * 1.28;
+          g = gray + (g - gray) * 1.28;
+          b = gray + (b - gray) * 1.28;
+          d[i] = clamp255(r); d[i + 1] = clamp255(g); d[i + 2] = clamp255(b);
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    // Suaviza a foto (base do efeito 3D): reduz e amplia com alta suavização
+    function smoothedCopy(img, maxSide) {
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const cx = c.getContext('2d');
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(img, 0, 0, c.width, c.height);
+      return c;
+    }
+
+    // Desenha a FOTO ENVIADA no canvas de destino, no estilo escolhido
+    function paintTransformed(canvas, img, style, maxSide) {
+      const natW = img.naturalWidth, natH = img.naturalHeight;
+      let scale = Math.min(maxSide / Math.max(natW, natH), 3);
+      scale = Math.min(scale, Math.sqrt(16000000 / (natW * natH))); // limite seguro (iOS)
+      if (!isFinite(scale) || scale <= 0) scale = 1;
+
+      canvas.width = Math.max(1, Math.round(natW * scale));
+      canvas.height = Math.max(1, Math.round(natH * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      if (style === 'pixar3d') {
+        // 1) suaviza, 2) desenha ampliado, 3) dá acabamento 3D nos pixels
+        const smooth = smoothedCopy(img, 900);
+        ctx.drawImage(smooth, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+      gradePixels(ctx, canvas.width, canvas.height, style);
+      return ctx;
+    }
+
+    async function drawWatermark(ctx, canvas) {
+      const enabled = document.getElementById('toggleWatermark').checked;
+      if (!enabled) return;
+      const src = document.getElementById('watermarkPreview').src;
+      if (!src) return;
+      try {
+        const wm = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = src;
+        });
+        const margin = Math.round(canvas.width * 0.02);
+        const wmH = Math.max(40, Math.round(canvas.height * 0.09));
+        const wmW = Math.round(wm.naturalWidth * (wmH / wm.naturalHeight));
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.drawImage(wm, canvas.width - wmW - margin, canvas.height - wmH - margin, wmW, wmH);
+        ctx.restore();
+      } catch (e) { /* sem marca d'água se a logo falhar */ }
+    }
+
+    async function renderPreview() {
+      if (!originalFile) return;
+      const canvas = document.getElementById('resultCanvas');
+      const ph = document.getElementById('resultPlaceholder');
+      try {
+        const img = await loadImageFromFile(originalFile);
+        paintTransformed(canvas, img, selectedStyle, 900);
+        canvas.style.display = 'block';
+        ph.style.display = 'none';
+      } catch (e) { /* mantém placeholder */ }
+    }
+
     async function generatePhoto() {
       if (!originalFile) return;
 
@@ -464,94 +628,59 @@
       const resultSection = document.getElementById('resultSection');
       const generateBtn = document.getElementById('generateBtn');
       const canvas = document.getElementById('finalCanvas');
-      const ctx = canvas.getContext('2d');
 
       loading.classList.add('active');
       resultSection.classList.remove('active');
       generateBtn.disabled = true;
+      await new Promise(r => setTimeout(r, 300));
 
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      try {
+        const img = await loadImageFromFile(originalFile);
+        const ctx = paintTransformed(canvas, img, selectedStyle, 3840);
+        await drawWatermark(ctx, canvas);
 
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
+        const captionEnabled = document.getElementById('toggleCaption').checked;
+        const captionBox = document.getElementById('captionBox');
+        captionBox.textContent = captions[selectedStyle] || captions['4k'];
+        captionBox.style.display = captionEnabled ? 'block' : 'none';
 
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const keywordsEnabled = document.getElementById('toggleKeywords').checked;
+        const kwBox = document.getElementById('keywordsBox');
+        const tagsContainer = document.getElementById('keywordsTags');
+        tagsContainer.innerHTML = '';
+        if (keywordsEnabled) {
+          (keywords[selectedStyle] || keywords['4k']).forEach(kw => {
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = '#' + kw.replace(/\s+/g, '');
+            tagsContainer.appendChild(tag);
+          });
+        }
+        kwBox.style.display = keywordsEnabled ? 'block' : 'none';
 
-          // Apply filter based on style
-          if (selectedStyle === 'pixar3d') {
-            ctx.filter = 'brightness(1.2) contrast(1.4) saturate(1.8) hue-rotate(10deg)';
-          } else {
-            ctx.filter = 'brightness(1.1) contrast(1.25) saturate(1.4)';
-          }
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          ctx.filter = 'none';
-
-          // Draw watermark if enabled
-          const wmEnabled = document.getElementById('toggleWatermark').checked;
-          const wmPreview = document.getElementById('watermarkPreview');
-          if (wmEnabled && wmPreview.src && wmPreview.src !== window.location.href) {
-            const wmImg = new Image();
-            wmImg.crossOrigin = 'anonymous';
-            wmImg.onload = function() {
-              const wmHeight = canvas.height * 0.1;
-              const wmWidth = wmImg.naturalWidth * (wmHeight / wmImg.naturalHeight);
-              const x = canvas.width - wmWidth - 20;
-              const y = canvas.height - wmHeight - 20;
-              ctx.globalAlpha = 0.85;
-              ctx.drawImage(wmImg, x, y, wmWidth, wmHeight);
-              ctx.globalAlpha = 1.0;
-            };
-            wmImg.src = wmPreview.src;
-          }
-
-          // Caption
-          const captionEnabled = document.getElementById('toggleCaption').checked;
-          const captionBox = document.getElementById('captionBox');
-          if (captionEnabled) {
-            captionBox.textContent = captions[selectedStyle] || captions['4k'];
-            captionBox.style.display = 'block';
-          } else {
-            captionBox.style.display = 'none';
-          }
-
-          // Keywords
-          const keywordsEnabled = document.getElementById('toggleKeywords').checked;
-          const kwBox = document.getElementById('keywordsBox');
-          const tagsContainer = document.getElementById('keywordsTags');
-          if (keywordsEnabled) {
-            const kws = keywords[selectedStyle] || keywords['4k'];
-            tagsContainer.innerHTML = '';
-            kws.forEach(kw => {
-              const tag = document.createElement('span');
-              tag.className = 'tag';
-              tag.textContent = '#' + kw.replace(/\s+/g, '');
-              tagsContainer.appendChild(tag);
-            });
-            kwBox.style.display = 'block';
-          } else {
-            kwBox.style.display = 'none';
-          }
-
-          loading.classList.remove('active');
-          resultSection.classList.add('active');
-          generateBtn.disabled = false;
-          resultSection.scrollIntoView({ behavior: 'smooth' });
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(originalFile);
+        loading.classList.remove('active');
+        resultSection.classList.add('active');
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        loading.classList.remove('active');
+        alert(err.message || 'Não foi possível processar esta foto. Tente outra imagem (JPG ou PNG).');
+      } finally {
+        generateBtn.disabled = false;
+      }
     }
 
     function downloadImage() {
       const canvas = document.getElementById('finalCanvas');
+      if (!canvas.width) { alert('Gere a foto primeiro.'); return; }
+      let url;
+      try { url = canvas.toDataURL('image/jpeg', 0.95); }
+      catch (e) { alert('Não foi possível gerar o arquivo. Tente novamente.'); return; }
       const link = document.createElement('a');
-      link.download = 'adonay-instapet-' + selectedStyle + '.png';
-      link.href = canvas.toDataURL('image/png');
+      link.download = 'adonay-instapet-' + selectedStyle + '.jpg';
+      link.href = url;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
     }
 
     function copyCaption() {
