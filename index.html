@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 
   <!-- ============ Dados estruturados (Local Business) — substitua pelos dados reais ============ -->
   <script type="application/ld+json">
@@ -94,6 +94,22 @@
     </div>
     <div class="nav__overlay" hidden></div>
   </header>
+
+  <!-- Faixa de recuperação: aparece só se o visitante começou um
+       agendamento e não finalizou (rascunho salvo no aparelho) -->
+  <div class="recupera" id="recupera" hidden role="status" aria-label="Agendamento não finalizado">
+    <div class="container recupera__inner">
+      <div class="recupera__texto">
+        <strong>Você come&ccedil;ou um agendamento e n&atilde;o finalizou.</strong>
+        <span id="resumo-rascunho"></span>
+      </div>
+      <div class="recupera__acoes">
+        <button type="button" class="btn btn--primary btn--small" id="retomar-btn">Continuar</button>
+        <a class="btn btn--ghost btn--small" id="wa-rascunho" href="https://wa.me/5517988415954" target="_blank" rel="noopener">Falar agora</a>
+        <button type="button" class="recupera__fechar" id="dispensar-btn" aria-label="Dispensar aviso">&times;</button>
+      </div>
+    </div>
+  </div>
 
   <main id="conteudo">
 
@@ -637,8 +653,97 @@
       </div>
     </section>
 
-    <!-- ==================== SEÇÃO 8 — CTA FINAL ==================== -->
-    <section class="cta-final" id="agendar" aria-labelledby="cta-titulo">
+    <!-- ==================== SEÇÃO 8 — AGENDAMENTO ====================
+         Formulário: monta a mensagem e abre o WhatsApp (sem servidor).
+         O rascunho fica no aparelho do visitante (localStorage) para
+         recuperar quem começou e não finalizou. -->
+    <section class="section agenda" id="agendar" aria-labelledby="agenda-titulo">
+      <div class="container agenda__grid">
+        <div class="agenda__intro reveal">
+          <p class="eyebrow">Agendamento</p>
+          <h2 id="agenda-titulo">Marque o horário do <em>seu pet</em>.</h2>
+          <p class="section__lead">Preencha os dados abaixo e a mensagem vai pronta para o nosso WhatsApp. Você só confirma.</p>
+          <ul class="agenda__notas">
+            <li>Seg a s&aacute;b &middot; 08:00 &agrave;s 19:00</li>
+            <li>Resposta r&aacute;pida, sem filas e sem espera</li>
+            <li>Na d&uacute;vida, &eacute; s&oacute; chamar no WhatsApp</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://wa.me/5517988415954?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20meu%20pet.%20Poderiam%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F" data-wa data-track="whatsapp_agenda_intro">Prefere falar agora?</a>
+        </div>
+
+        <form class="agenda__form reveal" id="form-agendamento" novalidate
+              action="https://wa.me/5517988415954" method="get" target="_blank">
+          <p class="agenda__ok" id="agenda-ok" hidden role="status"></p>
+
+          <div class="campo">
+            <label for="ag-nome">Seu nome</label>
+            <input id="ag-nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+            <span class="campo__erro" data-erro-for="ag-nome" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label for="ag-pet">Nome do pet</label>
+            <input id="ag-pet" name="pet" type="text" placeholder="Ex.: Mel">
+            <span class="campo__erro" data-erro-for="ag-pet" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label for="ag-tel">Seu WhatsApp</label>
+            <input id="ag-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(17) 98841-5954">
+            <span class="campo__erro" data-erro-for="ag-tel" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label for="ag-servico">Servi&ccedil;o</label>
+            <select id="ag-servico" name="servico">
+              <option value="">Escolha o servi&ccedil;o</option>
+              <option>Banho tradicional</option>
+              <option>Banho terap&ecirc;utico</option>
+              <option>Tosa higi&ecirc;nica</option>
+              <option>Tosa na m&aacute;quina</option>
+              <option>Banho + tosa geral</option>
+              <option>Colorimetria pet</option>
+              <option>Banho e tosa para gatos</option>
+            </select>
+            <span class="campo__erro" data-erro-for="ag-servico" aria-live="polite"></span>
+          </div>
+
+          <div class="campo-row">
+            <div class="campo">
+              <label for="ag-data">Data</label>
+              <input id="ag-data" name="data" type="date">
+              <span class="campo__erro" data-erro-for="ag-data" aria-live="polite"></span>
+            </div>
+
+            <fieldset class="campo campo--periodo">
+              <legend>Per&iacute;odo</legend>
+              <div class="periodo__opcoes">
+                <label class="radio"><input type="radio" id="periodo" name="periodo" value="Manh&atilde;" required><span>Manh&atilde;</span></label>
+                <label class="radio"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+              </div>
+              <span class="campo__erro" data-erro-for="periodo" aria-live="polite"></span>
+            </fieldset>
+          </div>
+
+          <div class="campo">
+            <label for="ag-obs">Observa&ccedil;&otilde;es <span class="opcional">(opcional)</span></label>
+            <textarea id="ag-obs" name="obs" rows="3" placeholder="Ex.: meu pet &eacute; idoso, tem medo de secador&hellip;"></textarea>
+          </div>
+
+          <button class="btn btn--primary agenda__enviar" type="submit">Enviar pelo WhatsApp</button>
+          <p class="agenda__nota-envio">Vai abrir o WhatsApp com a mensagem pronta &mdash; &eacute; s&oacute; apertar enviar.</p>
+
+          <noscript>
+            <p class="agenda__nota-envio">Seu navegador n&atilde;o tem JavaScript ativo:
+              <a href="https://wa.me/5517988415954?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20meu%20pet.%20Poderiam%20me%20passar%20as%20informa%C3%A7%C3%B5es%3F">fale conosco pelo WhatsApp</a>.
+            </p>
+          </noscript>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 9 — CTA FINAL ==================== -->
+    <section class="cta-final" id="cta" aria-labelledby="cta-titulo">
       <div class="container cta-final__inner reveal">
         <p class="eyebrow">Agende agora</p>
         <h2 id="cta-titulo">Seu melhor amigo merece <em>esse carinho</em>.</h2>
@@ -718,8 +823,8 @@
     <div class="lightbox__count" aria-hidden="true"></div>
   </div>
 
-  <script src="js/config.js?v=11"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/config.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
   <script>
   window.addEventListener('load', function(){
     document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('is-visible');});

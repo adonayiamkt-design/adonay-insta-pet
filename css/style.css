@@ -584,7 +584,189 @@ address { font-style: normal; }
 }
 .gal--clicavel:hover::after { opacity: 1; }
 
-/* ---------- Seção 8 — CTA final (rosa antigo) -------------- */
+/* ---------- Seção 8 — Agendamento (formulário + WhatsApp) ---- */
+.agenda { background: var(--creme); }
+
+.agenda__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(34px, 5vw, 64px);
+  align-items: start;
+}
+
+.agenda__intro h2 { margin-bottom: 0.4em; }
+
+.agenda__notas {
+  list-style: none;
+  padding: 0;
+  margin: 1.6em 0 2em;
+  display: grid;
+  gap: 0.7em;
+}
+.agenda__notas li {
+  position: relative;
+  padding-left: 1.5em;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.agenda__notas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rosa-chiclete);
+}
+
+.agenda__form {
+  background: var(--branco-perolado);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-img);
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: var(--sombra, 0 18px 44px rgba(43, 36, 34, 0.08));
+  display: grid;
+  gap: 1.1em;
+}
+
+.campo { display: grid; gap: 0.4em; }
+.campo label,
+.campo legend {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.campo .opcional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  color: var(--texto);
+  padding: 0.8em 0.95em;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--creme);
+  width: 100%;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--rosa-chiclete);
+  box-shadow: 0 0 0 3px rgba(244, 160, 185, 0.25);
+}
+.campo textarea { resize: vertical; min-height: 84px; }
+
+.campo__erro {
+  font-size: 0.74rem;
+  color: #b3261e;
+  min-height: 1em;
+}
+.campo--invalido input,
+.campo--invalido select { border-color: #b3261e; }
+
+.campo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.campo--periodo { border: 0; padding: 0; margin: 0; }
+.campo--periodo legend { padding: 0; margin-bottom: 0.4em; }
+.periodo__opcoes { display: flex; gap: 0.7em; }
+
+.radio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0.75em 0.5em;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--creme);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transicao), background-color var(--transicao);
+}
+.radio input { accent-color: var(--rosa-chiclete); }
+.radio:has(input:checked) {
+  border-color: var(--rosa-chiclete);
+  background: rgba(244, 160, 185, 0.14);
+}
+
+.agenda__enviar { width: 100%; justify-content: center; }
+
+.agenda__nota-envio {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+.agenda__nota-envio a { color: var(--verde-escuro); }
+
+.agenda__ok {
+  margin: 0;
+  padding: 0.9em 1em;
+  border-radius: 12px;
+  background: rgba(168, 230, 207, 0.35);
+  border: 1px solid var(--verde-menta);
+  font-size: 0.85rem;
+  color: var(--verde-escuro);
+}
+
+/* ---------- Faixa de recuperação de desistência -------------- */
+.recupera {
+  position: relative;
+  z-index: 80;
+  margin-top: var(--header-h); /* não fica embaixo do header fixo */
+  background: var(--preto-suave);
+  color: var(--branco-perolado);
+  padding: 0.85em 0;
+  box-shadow: 0 10px 30px rgba(43, 36, 34, 0.25);
+}
+.recupera__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+.recupera__texto { font-size: 0.85rem; line-height: 1.5; }
+.recupera__texto strong { color: var(--rosa-claro); }
+.recupera__texto span { display: block; opacity: 0.85; }
+.recupera__acoes { display: flex; align-items: center; gap: 0.6em; }
+.recupera .btn--ghost {
+  color: var(--branco-perolado);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.recupera .btn--ghost:hover {
+  background: var(--branco-perolado);
+  color: var(--preto-suave);
+}
+.recupera__fechar {
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.3em;
+}
+.recupera__fechar:hover { color: var(--branco-perolado); }
+
+/* ---------- Seção 9 — CTA final (rosa antigo) -------------- */
 .cta-final {
   background: var(--rosa-antigo);
   padding: clamp(76px, 10vw, 128px) 0;
@@ -994,6 +1176,7 @@ body.nav-open { overflow: hidden; }
 @media (max-width: 900px) {
   .hero__grid,
   .sobre__grid,
+  .agenda__grid,
   .experiencia__grid { grid-template-columns: 1fr; }
 
   .hero__media { order: -1; max-width: 480px; }
@@ -1063,6 +1246,13 @@ body.nav-open { overflow: hidden; }
 
 @media (max-width: 640px) {
   .container { width: calc(100% - 36px); }
+
+  /* Agendamento no celular */
+  .campo-row { grid-template-columns: 1fr; }
+  .agenda__form { padding: 22px 18px; }
+  .recupera__inner { flex-direction: column; align-items: flex-start; gap: 0.7em; }
+  .recupera__acoes { width: 100%; flex-wrap: wrap; }
+  .recupera__acoes .btn { flex: 1; justify-content: center; }
 
   .servicos__grid { grid-template-columns: 1fr; }
 

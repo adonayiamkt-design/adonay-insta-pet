@@ -285,6 +285,236 @@
     });
   }
 
+  /* ---------- F13 — Agendamento: formulário -> WhatsApp ----- */
+  var CHAVE_RASCUNHO = "amoreca_rascunho_agendamento";
+  var CHAVE_DISPENSADO = "amoreca_rascunho_dispensado";
+
+  var formAgenda = document.getElementById("form-agendamento");
+
+  function mostrarErro(el, msg) {
+    var span = document.querySelector('[data-erro-for="' + el.id + '"]');
+    if (span) span.textContent = msg || "";
+    var bloco = el.closest(".campo");
+    if (bloco) bloco.classList.toggle("campo--invalido", !!msg);
+  }
+
+  function valorPeriodo() {
+    var r = formAgenda.querySelector('input[name="periodo"]:checked');
+    return r ? r.value : "";
+  }
+
+  function dadosFormulario() {
+    return {
+      nome: formAgenda.querySelector("#ag-nome").value.trim(),
+      pet: formAgenda.querySelector("#ag-pet").value.trim(),
+      telefone: formAgenda.querySelector("#ag-tel").value.trim(),
+      servico: formAgenda.querySelector("#ag-servico").value,
+      data: formAgenda.querySelector("#ag-data").value,
+      periodo: valorPeriodo(),
+      obs: formAgenda.querySelector("#ag-obs").value.trim()
+    };
+  }
+
+  function telefoneValido(tel) {
+    var digitos = tel.replace(/\D/g, "");
+    return digitos.length >= 10 && digitos.length <= 13;
+  }
+
+  function dataValida(iso) {
+    if (!iso) return false;
+    var p = iso.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return false;
+    var hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    return d >= hoje; /* não deixa escolher dia já passado */
+  }
+
+  function dataHumana(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    try {
+      return d.toLocaleDateString("pt-BR", {
+        weekday: "long", day: "2-digit", month: "long", year: "numeric"
+      });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function validarAgenda(dados) {
+    var ok = true;
+    var erros = [
+      ["ag-nome", dados.nome ? "" : "Preencha seu nome."],
+      ["ag-pet", dados.pet ? "" : "Preencha o nome do pet."],
+      ["ag-tel", telefoneValido(dados.telefone) ? "" : "Informe um WhatsApp válido com DDD."],
+      ["ag-servico", dados.servico ? "" : "Escolha o serviço."],
+      ["ag-data", dataValida(dados.data) ? "" : "Escolha uma data a partir de hoje."],
+      ["periodo", dados.periodo ? "" : "Escolha manhã ou tarde."]
+    ];
+    erros.forEach(function (par) {
+      var alvo = par[0] === "periodo"
+        ? formAgenda.querySelector('input[name="periodo"]')
+        : document.getElementById(par[0]);
+      if (!alvo) return;
+      mostrarErro(alvo, par[1]);
+      if (par[1]) ok = false;
+    });
+    return ok;
+  }
+
+  function montarMensagem(dados) {
+    var linhas = [
+      "Olá! Quero agendar um horário na Amoreca Pet Spa.",
+      "",
+      "Tutor(a): " + dados.nome,
+      "Pet: " + dados.pet,
+      "WhatsApp: " + dados.telefone,
+      "Serviço: " + dados.servico,
+      "Data: " + dataHumana(dados.data),
+      "Período: " + dados.periodo
+    ];
+    if (dados.obs) linhas.push("Observações: " + dados.obs);
+    linhas.push("", "Pode me confirmar se tem horário disponível?");
+    return linhas.join("\n");
+  }
+
+  function salvarRascunho(dados) {
+    try {
+      dados.salvoEm = Date.now();
+      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(dados));
+      localStorage.removeItem(CHAVE_DISPENSADO);
+    } catch (e) { /* modo privado: segue sem recuperação */ }
+  }
+
+  function lerRascunho() {
+    try {
+      var bruto = localStorage.getItem(CHAVE_RASCUNHO);
+      if (!bruto) return null;
+      var d = JSON.parse(bruto);
+      /* rascunho vale por 30 dias */
+      if (!d || !d.salvoEm || Date.now() - d.salvoEm > 30 * 24 * 3600 * 1000) {
+        localStorage.removeItem(CHAVE_RASCUNHO);
+        return null;
+      }
+      return d;
+    } catch (e) { return null; }
+  }
+
+  if (formAgenda) {
+    var campoData = formAgenda.querySelector("#ag-data");
+    if (campoData) {
+      var agora = new Date();
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      campoData.min = agora.getFullYear() + "-" + pad(agora.getMonth() + 1) + "-" + pad(agora.getDate());
+    }
+
+    /* salva o rascunho enquanto ele preenche (recuperação de desistência) */
+    formAgenda.addEventListener("input", function (ev) {
+      var d = dadosFormulario();
+      if (d.nome || d.pet || d.telefone || d.servico || d.data) salvarRascunho(d);
+      if (ev.target && ev.target.id) mostrarErro(ev.target, "");
+    });
+    formAgenda.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.id) mostrarErro(ev.target, "");
+    });
+
+    formAgenda.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var dados = dadosFormulario();
+      if (!validarAgenda(dados)) {
+        var invalido = formAgenda.querySelector(".campo--invalido input, .campo--invalido select");
+        if (invalido) invalido.focus();
+        track("agenda_form_invalido");
+        return;
+      }
+      salvarRascunho(dados);
+      track("agenda_enviar_whatsapp");
+      var url = "https://wa.me/" + (cfg.whatsapp || "") +
+        "?text=" + encodeURIComponent(montarMensagem(dados));
+      window.open(url, "_blank", "noopener");
+      try { sessionStorage.setItem("amoreca_agendou", "1"); } catch (e) {}
+      setTimeout(esconderFaixa, 300);
+      var ok = document.getElementById("agenda-ok");
+      if (ok) {
+        ok.hidden = false;
+        ok.textContent = "Abrimos o WhatsApp com a mensagem pronta — é só apertar enviar. " +
+          "Guardamos seu preenchimento aqui, caso precise retomar.";
+      }
+    });
+  }
+
+  /* ---------- F13b — faixa de recuperação de desistência ----- */
+  var faixa = document.getElementById("recupera");
+
+  function dispensadoRecentemente() {
+    try {
+      var t = Number(localStorage.getItem(CHAVE_DISPENSADO) || 0);
+      return !!t && Date.now() - t < 7 * 24 * 3600 * 1000; /* some por 7 dias */
+    } catch (e) { return true; }
+  }
+
+  function resumoRascunho(d) {
+    var partes = [];
+    if (d.pet) partes.push(d.pet);
+    if (d.servico) partes.push(d.servico);
+    if (d.data) partes.push(dataHumana(d.data));
+    return partes.length ? " Continuar: " + partes.join(" · ") + "." : "";
+  }
+
+  function esconderFaixa() {
+    if (faixa) faixa.hidden = true;
+  }
+
+  if (faixa) {
+    var rascunho = lerRascunho();
+    var jaEnviou = false;
+    try { jaEnviou = sessionStorage.getItem("amoreca_agendou") === "1"; } catch (e) {}
+
+    if (rascunho && !jaEnviou && !dispensadoRecentemente()) {
+      document.getElementById("resumo-rascunho").textContent = resumoRascunho(rascunho);
+      document.getElementById("wa-rascunho").href =
+        "https://wa.me/" + (cfg.whatsapp || "") +
+        "?text=" + encodeURIComponent(montarMensagem(rascunho));
+      faixa.hidden = false;
+      track("agenda_recuperacao_exibida");
+    }
+
+    document.getElementById("retomar-btn").addEventListener("click", function () {
+      var d = lerRascunho();
+      if (d && formAgenda) {
+        formAgenda.querySelector("#ag-nome").value = d.nome || "";
+        formAgenda.querySelector("#ag-pet").value = d.pet || "";
+        formAgenda.querySelector("#ag-tel").value = d.telefone || "";
+        formAgenda.querySelector("#ag-servico").value = d.servico || "";
+        formAgenda.querySelector("#ag-data").value = d.data || "";
+        formAgenda.querySelector("#ag-obs").value = d.obs || "";
+        if (d.periodo) {
+          var radio = formAgenda.querySelector(
+            'input[name="periodo"][value="' + String(d.periodo).replace(/"/g, "") + '"]');
+          if (radio) radio.checked = true;
+        }
+      }
+      esconderFaixa();
+      track("agenda_recuperacao_retomar");
+      var alvo = document.getElementById("agendar");
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (formAgenda) {
+        setTimeout(function () {
+          var f = formAgenda.querySelector("#ag-nome");
+          if (f) f.focus({ preventScroll: true });
+        }, 500);
+      }
+    });
+
+    document.getElementById("dispensar-btn").addEventListener("click", function () {
+      try { localStorage.setItem(CHAVE_DISPENSADO, String(Date.now())); } catch (e) {}
+      esconderFaixa();
+      track("agenda_recuperacao_dispensada");
+    });
+  }
+
   /* ---------- Inicialização --------------------------------- */
   document.addEventListener("DOMContentLoaded", function () {
     montarWhatsapp();
