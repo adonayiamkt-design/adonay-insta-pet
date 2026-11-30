@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adonay InstaPet — Transforme fotos dos seus pets em fotos profissionais</title>
-  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA estilo Pixar 3D. Efeito 4K, marca d'água, legenda e palavras-chave. Poste em 1 clique." />
+  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA estilo Pixar 3D ou 4K. Marca d'água, legenda e palavras-chave. Poste em 1 clique." />
   <style>
     :root {
       --primary: #7E01E0;
@@ -33,16 +33,14 @@
     .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 16px; font-size: 1rem; }
     .hero .badge { display: inline-block; background: var(--accent); color: #fff; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 16px; }
 
-    /* Instagram connect */
     .ig-connect { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; padding: 20px; border-radius: 12px; margin: 20px auto; max-width: 600px; text-align: center; }
     .ig-connect h3 { margin-bottom: 8px; }
     .ig-connect p { opacity: 0.9; font-size: 0.9rem; margin-bottom: 12px; }
-    .ig-connect-btn { background: #fff; color: #bc1888; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: transform 0.2s; }
+    .ig-connect-btn { background: #fff; color: #bc1888; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
     .ig-connect-btn:hover { transform: scale(1.05); }
     .ig-connected { background: var(--success); }
     .ig-status { font-size: 0.85rem; margin-top: 8px; opacity: 0.9; }
 
-    /* Settings */
     .settings-section { padding: 30px 20px; background: var(--card); }
     .settings-section h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
     .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 700px; margin: 0 auto; }
@@ -60,7 +58,6 @@
     .watermark-upload button { background: var(--card); border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
     .watermark-preview { margin-top: 8px; max-width: 80px; max-height: 40px; border-radius: 4px; display: block; }
 
-    /* Upload */
     .upload-section { padding: 30px 20px; }
     .upload-card { background: var(--card); border-radius: 16px; padding: 32px; text-align: center; border: 2px dashed var(--primary); transition: border-color 0.3s; }
     .upload-card:hover { border-color: var(--accent); }
@@ -180,7 +177,7 @@
       <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
       <div class="example-grid">
         <div class="example-box">
-          <h4>📷 Antes</h4>
+          <h4>📷 Antes — 4K</h4>
           <img src="foto-original-4k.jpg" alt="Foto original do pet" />
           <p class="label">Foto tirada com celular</p>
         </div>
@@ -196,7 +193,7 @@
       <div style="margin-top:24px;">
         <div class="example-grid">
           <div class="example-box">
-            <h4>📷 Antes</h4>
+            <h4>📷 Antes — Pixar 3D</h4>
             <img src="foto-original.jpg" alt="Foto original do pet" />
             <p class="label">Foto tirada com celular</p>
           </div>
@@ -289,14 +286,14 @@
           <div class="preview-box">
             <h4>✨ Foto profissional (IA)</h4>
             <div class="placeholder" id="resultPlaceholder">Aguardando geração...</div>
-            <img id="resultImg" src="" alt="Foto profissional" style="display:none;" />
+            <canvas id="resultCanvas" style="display:none; width:100%; height:auto; max-height:300px; object-fit:contain; border-radius:8px; background:#eee;"></canvas>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Style selector (apenas 2 opções) -->
+  <!-- Style selector -->
   <section class="style-section" id="styleSection" style="display:none;">
     <div class="container">
       <h3>Escolha o estilo</h3>
@@ -323,7 +320,7 @@
   <!-- Loading -->
   <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p>Transformando sua foto com IA... Aplicando efeito 4K, marca d'água e gerando legenda.</p>
+    <p>Transformando sua foto com IA... Aplicando estilo, efeito 4K, marca d'água e gerando legenda.</p>
   </div>
 
   <!-- Result -->
@@ -332,8 +329,7 @@
       <div class="result-card">
         <h3>✨ Sua foto profissional está pronta!</h3>
         <div class="result-image-wrapper">
-          <img class="result-image" id="finalImg" src="" alt="Foto profissional gerada" />
-          <img class="watermark-overlay" id="watermarkOverlay" src="" alt="Marca d'água" style="display:none;" />
+          <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:block;"></canvas>
         </div>
         <div class="caption-label">📝 Legenda para Instagram:</div>
         <div class="caption-box" id="captionBox"></div>
@@ -484,6 +480,8 @@
       const loading = document.getElementById('loading');
       const resultSection = document.getElementById('resultSection');
       const generateBtn = document.getElementById('generateBtn');
+      const canvas = document.getElementById('finalCanvas');
+      const ctx = canvas.getContext('2d');
 
       loading.classList.add('active');
       resultSection.classList.remove('active');
@@ -491,34 +489,39 @@
 
       await new Promise(resolve => setTimeout(resolve, 2500));
 
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const resultImg = document.getElementById('resultImg');
-        const placeholder = document.getElementById('resultPlaceholder');
-        const finalImg = document.getElementById('finalImg');
-        const watermarkOverlay = document.getElementById('watermarkOverlay');
+      // Determine which image to use based on style
+      const imgSrc = selectedStyle === 'pixar3d' ? 'foto-pixar3d.png' : 'foto-4k.png';
 
-        resultImg.src = ev.target.result;
-        resultImg.style.display = 'block';
-        resultImg.style.objectFit = 'contain';
-        placeholder.style.display = 'none';
+      // Load the result image
+      const resultImage = new Image();
+      resultImage.crossOrigin = 'anonymous';
+      resultImage.onload = function() {
+        // Set canvas size to image size (full quality)
+        canvas.width = resultImage.naturalWidth;
+        canvas.height = resultImage.naturalHeight;
 
-        // For demo: show the example image based on selected style
-        if (selectedStyle === 'pixar3d') {
-          finalImg.src = 'foto-pixar3d.png';
-        } else {
-          finalImg.src = 'foto-4k.png';
-        }
-        finalImg.style.objectFit = 'contain';
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Watermark
+        // Draw image
+        ctx.drawImage(resultImage, 0, 0, canvas.width, canvas.height);
+
+        // Draw watermark if enabled
         const wmEnabled = document.getElementById('toggleWatermark').checked;
         const wmPreview = document.getElementById('watermarkPreview');
         if (wmEnabled && wmPreview.src && wmPreview.src !== window.location.href) {
-          watermarkOverlay.src = wmPreview.src;
-          watermarkOverlay.style.display = 'block';
-        } else {
-          watermarkOverlay.style.display = 'none';
+          const wmImg = new Image();
+          wmImg.crossOrigin = 'anonymous';
+          wmImg.onload = function() {
+            const wmHeight = canvas.height * 0.1;
+            const wmWidth = wmImg.naturalWidth * (wmHeight / wmImg.naturalHeight);
+            const x = canvas.width - wmWidth - 20;
+            const y = canvas.height - wmHeight - 20;
+            ctx.globalAlpha = 0.85;
+            ctx.drawImage(wmImg, x, y, wmWidth, wmHeight);
+            ctx.globalAlpha = 1.0;
+          };
+          wmImg.src = wmPreview.src;
         }
 
         // Caption
@@ -554,14 +557,14 @@
         generateBtn.disabled = false;
         resultSection.scrollIntoView({ behavior: 'smooth' });
       };
-      reader.readAsDataURL(originalFile);
+      resultImage.src = imgSrc;
     }
 
     function downloadImage() {
-      const img = document.getElementById('finalImg');
+      const canvas = document.getElementById('finalCanvas');
       const link = document.createElement('a');
-      link.href = img.src;
       link.download = 'adonay-instapet-' + selectedStyle + '.png';
+      link.href = canvas.toDataURL('image/png');
       link.click();
     }
 
