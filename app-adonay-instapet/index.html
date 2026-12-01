@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adonay InstaPet — Transforme fotos dos seus pets em fotos profissionais</title>
-  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA. Efeito 4K ou Cartoon Pixar 3D, marca d'água, legenda e palavras-chave. Poste em 1 clique." />
+  <meta name="description" content="Transforme fotos amadoras dos seus pets em fotos profissionais com IA. Efeito 4K, marca d'água, legenda e palavras-chave. Poste em 1 clique." />
   <style>
     :root {
       --primary: #7E01E0;
@@ -77,7 +77,7 @@
 
     .style-section { padding: 30px 20px; background: var(--card); }
     .style-section h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
-    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 400px; margin: 0 auto; }
+    .style-grid { display: grid; grid-template-columns: minmax(0, 420px); justify-content: center; gap: 16px; max-width: 420px; margin: 0 auto; }
     .style-btn { background: #fff; border: 2px solid #ddd; border-radius: 12px; padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; font-weight: 600; color: var(--text); }
     .style-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
     .style-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
@@ -176,7 +176,7 @@
     <div class="container">
       <span class="badge">🐾 NOVO — Transforme fotos dos seus pets com IA</span>
       <h1>Transforme fotos amadoras em fotos profissionais</h1>
-      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional com efeito 4K ou estilo Pixar 3D, adiciona sua marca d'água e gera a legenda com palavras-chave para o Instagram. Poste em 1 clique.</p>
+      <p>Tire uma foto do seu pet com o celular. Nossa IA transforma em uma foto profissional com efeito 4K, adiciona sua marca d'água e gera a legenda com palavras-chave para o Instagram. Poste em 1 clique.</p>
     </div>
   </section>
 
@@ -185,27 +185,6 @@
     <div class="container">
       <h2>Veja o antes e depois</h2>
       <p>Transformação real com nossa IA. De foto amadora a foto profissional em segundos.</p>
-
-      <div class="example-group">
-        <h3 class="example-title">🎨 Cartoon Pixar 3D</h3>
-        <div class="example-grid">
-          <div class="example-box">
-            <h4>📷 Antes — sem 3D</h4>
-            <div class="example-frame">
-              <img src="foto-original.jpg" alt="Foto original do pet sem efeito 3D" />
-            </div>
-            <p class="label">Foto tirada com celular</p>
-          </div>
-          <div class="example-box">
-            <h4>🎨 Depois — com 3D Pixar</h4>
-            <div class="example-frame example-img-wrap">
-              <img src="foto-pixar3d.png" alt="Foto do pet em estilo Cartoon Pixar 3D" />
-              <img class="example-watermark" src="../landing-page-adonay/logo-adonay.png" alt="Marca d'água Adonay" />
-            </div>
-            <p class="label">Estilo Cartoon Pixar 3D + marca d'água Adonay</p>
-          </div>
-        </div>
-      </div>
 
       <div class="example-group">
         <h3 class="example-title">✨ Efeito 4K</h3>
@@ -322,10 +301,6 @@
           <span class="emoji">✨</span> Efeito 4K
           <span class="desc">Alta resolução e nitidez</span>
         </button>
-        <button class="style-btn" data-style="pixar3d" onclick="selectStyle(this)">
-          <span class="emoji">🎨</span> Cartoon Pixar 3D
-          <span class="desc">Estilo 3D Pixar (como o exemplo)</span>
-        </button>
       </div>
     </div>
   </section>
@@ -341,7 +316,7 @@
   <section class="generate-section" id="stickerSection" style="display:none;">
     <div class="container" style="text-align:center;">
       <h3 style="color:var(--primary); margin-bottom:6px;">🎨 Crie seu sticker</h3>
-      <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite a frase — o app desenha o sticker com o seu pet em 3D/cartoon.</p>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite a frase — o app desenha o sticker com o seu pet.</p>
       <input id="stickerText" type="text" maxlength="40" placeholder="Ex: Hora do Banho! 🐾" style="width:100%;max-width:480px;padding:14px;border:2px solid var(--primary);border-radius:12px;font-size:1.15rem;font-weight:700;color:var(--primary);background:#fff;outline:none;text-align:center;" />
       <p id="stickerHint" style="color:var(--muted);font-size:0.8rem;margin-top:8px;">Frase atual: "Hora do Banho! 🐾"</p>
     </div>
@@ -400,7 +375,7 @@
         <div class="feature-card">
           <div class="icon">4️⃣</div>
           <h3>Escolha o estilo</h3>
-          <p>4K (alta resolução) ou Cartoon Pixar 3D (como o exemplo).</p>
+          <p>4K (alta resolução).</p>
         </div>
         <div class="feature-card">
           <div class="icon">5️⃣</div>
@@ -526,12 +501,10 @@
 
     const captions = {
       '4k': "📸 Foto profissional do nosso pet em qualidade 4K! Transformamos momentos especiais em imagens que encantam. Agende seu banho e tosa hoje! 🐾✨\n\n#petshop #banhoetosa #petlovers #adonayinstapet #fotopet #petlife #cachorro #gato #petcare #4k #banhoetosapet #agendarbanhoetosa",
-      'pixar3d': "🎨 Nosso pet em estilo Pixar 3D! Porque cada pet merece ser uma obra de arte. Venha conhecer nosso espaço e agende seu banho e tosa! 🐾❤️\n\n#petart #pixar3d #petshop #banhoetosa #adonayinstapet #petlovers #cutedog #petillustration #3dpet #pixar #banhoetosapet #agendarbanhoetosa"
     };
 
     const keywords = {
       '4k': ["pet shop", "banho e tosa", "fotos profissionais pet", "marketing pet", "cuidados pet", "grooming", "pet care", "veterinária", "4k pet", "foto 4k", "agendar banho e tosa", "pet shop perto de mim"],
-      'pixar3d': ["pet cartoon", "pixar 3d", "arte pet", "ilustração pet", "pet art", "pet shop", "banho e tosa", "3d pet", "pixar pet", "cartoon pet", "agendar banho e tosa", "pet shop perto de mim"]
     };
 
     /* ---------- Motor de transformação (sempre a foto enviada) ---------- */
@@ -567,79 +540,6 @@
       ctx.putImageData(imgData, 0, 0);
     }
 
-    // Efeito Cartoon Pixar 3D: suaviza, chapa as cores e desenha contornos (desenho animado)
-    function cartoonize(img, maxSide) {
-      const natW = img.naturalWidth, natH = img.naturalHeight;
-      const scale = Math.min(1, maxSide / Math.max(natW, natH));
-      const W = Math.max(1, Math.round(natW * scale));
-      const H = Math.max(1, Math.round(natH * scale));
-
-      // 1) reduz a foto: remove textura de pelo e deixa as formas limpas
-      const small = document.createElement('canvas');
-      const s2 = Math.min(1, 700 / Math.max(W, H));
-      small.width = Math.max(1, Math.round(W * s2));
-      small.height = Math.max(1, Math.round(H * s2));
-      const sctx = small.getContext('2d');
-      sctx.imageSmoothingEnabled = true;
-      sctx.imageSmoothingQuality = 'high';
-      sctx.drawImage(img, 0, 0, small.width, small.height);
-
-      // 2) cores chapadas e vivas (estilo desenho/3D)
-      const sid = sctx.getImageData(0, 0, small.width, small.height);
-      const sd = sid.data;
-      const STEP = 30;
-      for (let i = 0; i < sd.length; i += 4) {
-        let r = sd[i], g = sd[i + 1], b = sd[i + 2];
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        r = lum + (r - lum) * 2.0 + 6;
-        g = lum + (g - lum) * 2.0 + 2;
-        b = lum + (b - lum) * 2.0 - 6;
-        r = (r - 128) * 1.15 + 130;
-        g = (g - 128) * 1.15 + 128;
-        b = (b - 128) * 1.15 + 124;
-        sd[i] = clamp255(Math.round(clamp255(r) / STEP) * STEP);
-        sd[i + 1] = clamp255(Math.round(clamp255(g) / STEP) * STEP);
-        sd[i + 2] = clamp255(Math.round(clamp255(b) / STEP) * STEP);
-      }
-      sctx.putImageData(sid, 0, 0);
-
-      // 3) amplia de volta para a resolução final
-      const c = document.createElement('canvas');
-      c.width = W; c.height = H;
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(small, 0, 0, W, H);
-
-      // 4) contorno de desenho animado nas divisas das cores
-      let id;
-      try { id = ctx.getImageData(0, 0, W, H); } catch (e) { return c; }
-      const d = id.data;
-      const gray = new Uint8Array(W * H);
-      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-        gray[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      }
-      for (let y = 1; y < H - 1; y++) {
-        const row = y * W;
-        for (let x = 1; x < W - 1; x++) {
-          const i = row + x;
-          const gx = -gray[i - W - 1] - 2 * gray[i - 1] - gray[i + W - 1]
-                   + gray[i - W + 1] + 2 * gray[i + 1] + gray[i + W + 1];
-          const gy = -gray[i - W - 1] - 2 * gray[i - W] - gray[i - W + 1]
-                   + gray[i + W - 1] + 2 * gray[i + W] + gray[i + W + 1];
-          const m = Math.abs(gx) + Math.abs(gy);
-          if (m > 32) {
-            const j = i * 4;
-            const k = Math.max(0.35, 1 - m / 300); // traço suave
-            d[j] = d[j] * k;
-            d[j + 1] = d[j + 1] * k * 0.9;
-            d[j + 2] = d[j + 2] * k * 0.8;
-          }
-        }
-      }
-      ctx.putImageData(id, 0, 0);
-      return c;
-    }
 
     // Desenha a FOTO ENVIADA no canvas de destino, no estilo escolhido
     function paintTransformed(canvas, img, style, maxSide) {
@@ -653,15 +553,8 @@
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-
-      if (style === 'pixar3d') {
-        const work = Math.min(2000, Math.round(Math.max(canvas.width, canvas.height)));
-        const cartoon = cartoonize(img, work);
-        ctx.drawImage(cartoon, 0, 0, canvas.width, canvas.height);
-      } else {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        grade4k(ctx, canvas.width, canvas.height);
-      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      grade4k(ctx, canvas.width, canvas.height);
       return ctx;
     }
 
@@ -841,15 +734,9 @@
         captionBox.style.display = captionEnabled ? 'block' : 'none';
 
         const resultTitle = document.getElementById('resultTitle');
-        if (selectedStyle === 'pixar3d') {
-          resultTitle.innerHTML = stickerText
-            ? `🎨 Sticker criado: <strong>"${stickerText}"</strong> com Cartoon Pixar 3D está pronta!`
-            : '🎨 Sua foto em <strong>Cartoon Pixar 3D</strong> está pronta!';
-        } else {
-          resultTitle.innerHTML = stickerText
-            ? `✨ Sticker criado: <strong>"${stickerText}"</strong> com Efeito 4K está pronta!`
-            : '✨ Sua foto profissional <strong>4K</strong> está pronta!';
-        }
+        resultTitle.innerHTML = stickerText
+          ? `✨ Sticker criado: <strong>"${stickerText}"</strong> com Efeito 4K está pronta!`
+          : '✨ Sua foto profissional <strong>4K</strong> está pronta!';
 
         const keywordsEnabled = document.getElementById('toggleKeywords').checked;
         const kwBox = document.getElementById('keywordsBox');
