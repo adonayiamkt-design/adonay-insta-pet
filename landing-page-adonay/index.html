@@ -358,6 +358,9 @@
         <button type="submit">Quero meu site com 50% OFF</button>
         <p class="privacy">Seus dados estão seguros. Não enviamos spam. Política de privacidade disponível na página do Facebook.</p>
       </form>
+      <div id="formOk" style="display:none; max-width:560px; margin:20px auto 0; background:#fff; color:#1a7f4b; border:2px solid #9fe3c0; border-radius:12px; padding:16px 18px; text-align:center; font-weight:600;">
+        ✅ Tudo certo! Abrimos seu <strong>WhatsApp</strong> com a mensagem pronta — é só enviar que nós respondemos em até 24h com a proposta. 📲
+      </div>
     </div>
   </section>
 
@@ -368,16 +371,59 @@
   </footer>
 
   <script>
-    function handleSubmit(e) {
+    // ====== CONFIGURAÇÃO DOS DESTINOS DO LEAD ======
+    const LEAD_CONFIG = {
+      whatsapp: '5524998669962',          // seu WhatsApp (com DDI 55)
+      email: ''                           // <-- coloque seu e-mail aqui (ex: 'seuemail@gmail.com')
+    };
+
+    async function handleSubmit(e) {
       e.preventDefault();
       const form = e.target;
       const data = new FormData(form);
       const obj = Object.fromEntries(data);
-      // Disparar evento Lead no Meta Pixel
+
+      // 1) Evento Lead no Meta Pixel
       if (typeof fbq === 'function') { fbq('track', 'Lead'); }
-      // Aqui você pode integrar com webhook, CRM ou Meta Lead Gen
-      console.log('Lead capturado:', obj);
-      alert('Obrigado! Entraremos em contato em até 24h pelo WhatsApp com a proposta personalizada para seu Banho e Tosa.');
+
+      // 2) WhatsApp com mensagem prenta (abre na hora)
+      const msg =
+        'Olá! Solicitei a proposta de site para o meu Banho e Tosa pela LP.\n\n' +
+        '👤 Nome: ' + (obj.nome || '-') + '\n' +
+        '📧 E-mail: ' + (obj.email || '-') + '\n' +
+        '📱 WhatsApp: ' + (obj.telefone || '-') + '\n' +
+        '🏢 Tipo de negócio: ' + (obj.negocio || '-') + '\n' +
+        '🌐 Já tem site: ' + (obj.tem_site || '-') + '\n' +
+        '\nAguardo a proposta, obrigado!';
+      window.open('https://wa.me/' + LEAD_CONFIG.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+
+      // 3) E-mail automático (FormSubmit) — precisa do e-mail configurado acima
+      if (LEAD_CONFIG.email) {
+        try {
+          await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(LEAD_CONFIG.email), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: '🆕 Novo lead — Site Banho e Tosa (LP)',
+              Nome: obj.nome || '-',
+              Email: obj.email || '-',
+              'WhatsApp': obj.telefone || '-',
+              'Tipo de negócio': obj.negocio || '-',
+              'Já tem site': obj.tem_site || '-',
+              Origem: 'LP Site Banho e Tosa'
+            })
+          });
+        } catch (err) { /* e-mail é complementar; WhatsApp já foi aberto */ }
+      }
+
+      // 4) Confirmação na tela
+      const ok = document.getElementById('formOk');
+      if (ok) {
+        ok.style.display = 'block';
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        alert('Obrigado! Abrimos seu WhatsApp com a mensagem pronta — é só enviar. Entraremos em contato em até 24h com a proposta.');
+      }
       form.reset();
     }
   </script>
