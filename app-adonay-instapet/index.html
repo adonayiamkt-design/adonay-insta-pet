@@ -333,8 +333,19 @@
     <div class="container">
       <div class="result-card">
         <h3 id="resultTitle">✨ Sua foto profissional está pronta!</h3>
-        <div class="result-image-wrapper">
-          <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:block;"></canvas>
+        <div class="result-image-wrapper" id="resultWrapper">
+          <img id="resultPreviewImg" src="" alt="Sticker gerado sobre a foto" style="display:none; width:100%; height:auto; border-radius:12px; background:transparent;" />
+          <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:none;"></canvas>
+        </div>
+        <div id="stickerControls" style="display:none; max-width:560px; margin:0 auto 16px; background:var(--card); border-radius:12px; padding:14px; text-align:center;">
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Ajuste o sticker na foto:</p>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center;">
+            <label style="font-size:0.8rem; font-weight:700;">↔️ Posição X <input type="range" id="ctlX" min="-400" max="400" value="0" style="width:140px; vertical-align:middle;" /></label>
+            <label style="font-size:0.8rem; font-weight:700;">↕️ Posição Y <input type="range" id="ctlY" min="-400" max="400" value="0" style="width:140px; vertical-align:middle;" /></label>
+            <label style="font-size:0.8rem; font-weight:700;">🔍 Zoom <input type="range" id="ctlScale" min="0.4" max="2.5" step="0.05" value="1" style="width:120px; vertical-align:middle;" /></label>
+            <label style="font-size:0.8rem; font-weight:700;">🔄 Rotação <input type="range" id="ctlRot" min="-60" max="60" value="0" style="width:120px; vertical-align:middle;" /></label>
+          </div>
+          <button class="action-btn secondary" onclick="resetStickerTransform()">↺ Resetar posição</button>
         </div>
         <div class="caption-label">📝 Legenda para Instagram:</div>
         <div class="caption-box" id="captionBox"></div>
@@ -485,6 +496,58 @@
         if (hint) hint.textContent = stickerText ? 'Frase: "' + stickerText + '"' : 'Frase atual: "Hora do Banho! 🐾"';
       });
     }
+
+    // ---- Controle livre do sticker (arrastar / zoom / rotação) ----
+    let stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
+
+    function updateStickerPreview() {
+      const img = document.getElementById('resultPreviewImg');
+      if (!img) return;
+      img.style.transform = 'translate(' + stickerTransform.x + 'px, ' + stickerTransform.y + 'px) scale(' + stickerTransform.scale + ') rotate(' + stickerTransform.rot + 'deg)';
+    }
+
+    function resetStickerTransform() {
+      stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
+      updateStickerPreview();
+      const x = document.getElementById('ctlX');
+      const y = document.getElementById('ctlY');
+      const s = document.getElementById('ctlScale');
+      const r = document.getElementById('ctlRot');
+      if (x) x.value = 0;
+      if (y) y.value = 0;
+      if (s) s.value = 1;
+      if (r) r.value = 0;
+    }
+
+    const resultWrapper = document.getElementById('resultWrapper');
+    let dragState = null;
+    if (resultWrapper) {
+      resultWrapper.addEventListener('pointerdown', function(e) {
+        if (e.target && e.target.tagName === 'INPUT') return;
+        dragState = { x: e.clientX, y: e.clientY, ox: stickerTransform.x, oy: stickerTransform.y };
+        resultWrapper.setPointerCapture(e.pointerId);
+      });
+      resultWrapper.addEventListener('pointermove', function(e) {
+        if (!dragState) return;
+        stickerTransform.x = dragState.ox + (e.clientX - dragState.x);
+        stickerTransform.y = dragState.oy + (e.clientY - dragState.y);
+        updateStickerPreview();
+      });
+      resultWrapper.addEventListener('pointerup', function(e) { dragState = null; });
+    }
+
+    ['ctlX', 'ctlY', 'ctlScale', 'ctlRot'].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function(e) {
+        const v = +this.value;
+        if (id === 'ctlX') stickerTransform.x = v;
+        if (id === 'ctlY') stickerTransform.y = v;
+        if (id === 'ctlScale') stickerTransform.scale = v;
+        if (id === 'ctlRot') stickerTransform.rot = v;
+        updateStickerPreview();
+      });
+    });
 
     const uploadCard = document.getElementById('uploadCard');
     uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
@@ -752,6 +815,18 @@
         }
         kwBox.style.display = keywordsEnabled ? 'block' : 'none';
 
+        // Prévia do sticker sobre a foto (arrastável / zoom / rotação)
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          const img = document.getElementById('resultPreviewImg');
+          img.src = dataUrl;
+          img.style.display = 'block';
+          document.getElementById('finalCanvas').style.display = 'none';
+          document.getElementById('stickerControls').style.display = 'block';
+          stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
+          updateStickerPreview();
+        } catch (e) { /* mantém canvas */ }
+
         loading.classList.remove('active');
         resultSection.classList.add('active');
         resultSection.scrollIntoView({ behavior: 'smooth' });
@@ -766,15 +841,29 @@
     function downloadImage() {
       const canvas = document.getElementById('finalCanvas');
       if (!canvas.width) { alert('Gere a foto primeiro.'); return; }
-      let url;
-      try { url = canvas.toDataURL('image/jpeg', 0.95); }
-      catch (e) { alert('Não foi possível gerar o arquivo. Tente novamente.'); return; }
-      const link = document.createElement('a');
-      link.download = 'adonay-instapet-' + selectedStyle + '.jpg';
-      link.href = url;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const src = document.getElementById('resultPreviewImg');
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const octx = out.getContext('2d');
+      const img = (src && src.tagName === 'IMG') ? src : canvas;
+      const draw = () => {
+        octx.save();
+        octx.translate(canvas.width / 2, canvas.height / 2);
+        octx.rotate(stickerTransform.rot * Math.PI / 180);
+        octx.scale(stickerTransform.scale, stickerTransform.scale);
+        octx.translate(-canvas.width / 2, -canvas.height / 2);
+        octx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        octx.restore();
+        const link = document.createElement('a');
+        link.download = 'adonay-instapet-sticker.jpg';
+        link.href = out.toDataURL('image/jpeg', 0.95);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+      if (src && src.tagName === 'IMG' && src.src) { src.onload = draw; src.src = src.src; }
+      else { draw(); }
     }
 
     function copyCaption() {
