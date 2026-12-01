@@ -668,7 +668,8 @@
     function drawStickerText(ctx, text, w, h) {
       if (!text) return;
       const fontSize = Math.min(150, Math.max(46, w / 10));
-      ctx.font = `900 ${fontSize}px 'Arial Black', 'Arial Bold', Impact, sans-serif`;
+      const font = `900 ${fontSize}px 'Arial Black', 'Arial Bold', Impact, sans-serif`;
+      ctx.font = font;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const maxW = w * 0.82;
@@ -683,15 +684,41 @@
       const lineH = fontSize * 1.2;
       const totalH = lines.length * lineH;
       let startY = h / 2 - totalH / 2 + lineH / 2;
-      const strokeW = Math.max(4, fontSize / 12);
+      const strokeW = Math.max(6, fontSize / 10); // letras extremamente grossas
+
+      const drawLine = (ln, ly) => {
+        // Sombra preta
+        ctx.save();
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = strokeW;
+        ctx.strokeStyle = '#000000';
+        ctx.fillStyle = '#000000';
+        ctx.strokeText(ln, w / 2, ly);
+        ctx.fillText(ln, w / 2, ly);
+        // Volume 3D + contorno preto espesso + cor vibrante com degradê
+        ctx.lineWidth = strokeW * 1.25;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(ln, w / 2, ly);
+        const grad = ctx.createLinearGradient(w / 2 - fontSize, ly - fontSize / 2, w / 2 + fontSize, ly + fontSize / 2);
+        grad.addColorStop(0, BRAND.primary);
+        grad.addColorStop(0.5, BRAND.accent);
+        grad.addColorStop(1, BRAND.primary);
+        ctx.fillStyle = grad;
+        ctx.fillText(ln, w / 2, ly);
+        // Acabamento glossy com brilho/reflexo branco
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(ln, w / 2 - strokeW * 0.5, ly - strokeW * 0.5);
+        ctx.restore();
+        ctx.restore();
+      };
+
       lines.forEach((ln, idx) => {
         const ly = startY - (lines.length - 1) * lineH / 2 + idx * lineH;
-        ctx.lineWidth = strokeW;
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = BRAND.primary; // cor da logomarca
-        ctx.strokeText(ln, w / 2, ly);
-        ctx.fillStyle = BRAND.white; // cor da logomarca
-        ctx.fillText(ln, w / 2, ly);
+        drawLine(ln, ly);
       });
       return true;
     }
@@ -748,27 +775,62 @@
         const img = await loadImageFromFile(originalFile);
         const ctx = paintTransformed(canvas, img, selectedStyle, 3840);
         if (stickerText) {
-          // Sticker com fundo nas cores da logomarca + pet + frase
+          // Composto de sticker: pet + elementos decorativos + frase + borda + marca d'água
           const inset = Math.round(Math.min(canvas.width, canvas.height) * 0.055);
           const pw = canvas.width - inset * 2;
           const ph = canvas.height - inset * 2;
           const r = Math.round(Math.min(pw, ph) * 0.16);
-          const grad = ctx.createLinearGradient(inset, inset, canvas.width - inset, canvas.height - inset);
-          grad.addColorStop(0, BRAND.primary);
-          grad.addColorStop(1, BRAND.secondary);
+
+          // Base do pet (salva antes de limpar o canvas)
+          const baseW = canvas.width, baseH = canvas.height;
+          const baseC = document.createElement('canvas');
+          baseC.width = baseW; baseC.height = baseH;
+          const baseX = baseC.getContext('2d');
+          baseX.drawImage(canvas, 0, 0, baseW, baseH);
+
+          // Fundo transparente + pet centralizado
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           ctx.save();
-          rr(ctx, inset, inset, pw, ph, r);
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.clip();
           ctx.beginPath();
           rr(ctx, inset, inset, pw, ph, r);
           ctx.clip();
-          ctx.drawImage(canvas, 0, 0, canvas.width, canvas.height, inset, inset, pw, ph);
+          ctx.drawImage(baseC, 0, 0, baseW, baseH, inset, inset, pw, ph);
           ctx.restore();
-          await drawWatermark(ctx, canvas);
+
+          // Gotas rosas acima do texto
+          const pink = '#FF5CA8';
+          ctx.fillStyle = pink;
+          const dropY = inset + ph * 0.1;
+          ctx.beginPath(); ctx.arc(inset + pw * 0.5, dropY, Math.max(6, pw * 0.028), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(inset + pw * 0.36, dropY - Math.max(6, pw * 0.045), Math.max(5, pw * 0.02), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(inset + pw * 0.64, dropY - Math.max(6, pw * 0.05), Math.max(4, pw * 0.018), 0, Math.PI * 2); ctx.fill();
+
+          // Respingos de água azul na parte inferior
+          ctx.fillStyle = '#1E90FF';
+          ctx.beginPath(); ctx.arc(inset + pw * 0.2, inset + ph + 12, Math.max(8, pw * 0.05), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(inset + pw * 0.3, inset + ph + 22, Math.max(6, pw * 0.035), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(inset + pw * 0.75, inset + ph + 10, Math.max(7, pw * 0.045), 0, Math.PI * 2); ctx.fill();
+
+          // Bolhas de sabão azuis brilhantes nas laterais
+          const blue2 = ctx.createLinearGradient(inset, inset, inset + pw, inset + ph);
+          blue2.addColorStop(0, '#29B6F6');
+          blue2.addColorStop(1, '#1E88E5');
+          ctx.fillStyle = blue2;
+          ctx.beginPath(); ctx.arc(inset + pw * 0.07, inset + ph * 0.35, Math.max(8, pw * 0.07), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(inset + pw * 0.94, inset + ph * 0.6, Math.max(6, pw * 0.05), 0, Math.PI * 2); ctx.fill();
+
+          // Frase com lettering cartoon 3D + glossy
           drawStickerText(ctx, stickerText, pw, ph);
+
+          await drawWatermark(ctx, canvas);
+
+          // Borda externa branca espessa (adesivo die-cut)
+          ctx.save();
+          ctx.strokeStyle = BRAND.white;
+          ctx.lineWidth = Math.max(3, Math.min(pw, ph) * 0.016);
+          rr(ctx, 0, 0, canvas.width, canvas.height, Math.min(canvas.width, canvas.height) * 0.16);
+          ctx.stroke();
+          ctx.restore();
         } else {
           await drawWatermark(ctx, canvas);
         }
