@@ -308,24 +308,24 @@
   <!-- Generate -->
   <section class="generate-section" id="generateSection" style="display:none;">
     <div class="container">
-      <button class="generate-btn" id="generateBtn" onclick="generatePhoto()">✨ Transformar foto</button>
+      <button class="generate-btn" id="generateBtn" onclick="generatePhoto()">✨ Criar post</button>
     </div>
   </section>
 
-  <!-- Sticker custom text -->
-  <section class="generate-section" id="stickerSection" style="display:none;">
+  <!-- Post custom text -->
+  <section class="generate-section" id="postSection" style="display:none;">
     <div class="container" style="text-align:center;">
-      <h3 style="color:var(--primary); margin-bottom:6px;">🎨 Crie seu sticker</h3>
-      <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite a frase — o app desenha o sticker com o seu pet.</p>
-      <input id="stickerText" type="text" maxlength="40" placeholder="Ex: Hora do Banho! 🐾" style="width:100%;max-width:480px;padding:14px;border:2px solid var(--primary);border-radius:12px;font-size:1.15rem;font-weight:700;color:var(--primary);background:#fff;outline:none;text-align:center;" />
-      <p id="stickerHint" style="color:var(--muted);font-size:0.8rem;margin-top:8px;">Frase atual: "Hora do Banho! 🐾"</p>
+      <h3 style="color:var(--primary); margin-bottom:6px;">📱 Crie seu post</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite o texto do post — o app cria o post com a foto do seu pet.</p>
+      <input id="postText" type="text" maxlength="40" placeholder="Ex: Banho e Tosa aberto com meu telefone (24) 99866-9962" style="width:100%;max-width:480px;padding:14px;border:2px solid var(--primary);border-radius:12px;font-size:1.15rem;font-weight:700;color:var(--primary);background:#fff;outline:none;text-align:center;" />
+      <p id="postTextHint" style="color:var(--muted);font-size:0.8rem;margin-top:8px;">Frase atual: "Banho e Tosa aberto com meu telefone (24) 99866-9962"</p>
     </div>
   </section>
 
   <!-- Loading -->
   <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p>Transformando sua foto com IA... Aplicando estilo, efeito, marca d'água, criando sticker e gerando legenda.</p>
+    <p>Transformando sua foto com IA... Aplicando estilo, efeito, marca d'água, criando post e gerando legenda.</p>
   </div>
 
   <!-- Result -->
@@ -333,19 +333,8 @@
     <div class="container">
       <div class="result-card">
         <h3 id="resultTitle">✨ Sua foto profissional está pronta!</h3>
-        <div class="result-image-wrapper" id="resultWrapper">
-          <img id="resultPreviewImg" src="" alt="Sticker gerado sobre a foto" style="display:none; width:100%; height:auto; border-radius:12px; background:transparent;" />
-          <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:none;"></canvas>
-        </div>
-        <div id="stickerControls" style="display:none; max-width:560px; margin:0 auto 16px; background:var(--card); border-radius:12px; padding:14px; text-align:center;">
-          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Ajuste o sticker na foto:</p>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center;">
-            <label style="font-size:0.8rem; font-weight:700;">↔️ Posição X <input type="range" id="ctlX" min="-400" max="400" value="0" style="width:140px; vertical-align:middle;" /></label>
-            <label style="font-size:0.8rem; font-weight:700;">↕️ Posição Y <input type="range" id="ctlY" min="-400" max="400" value="0" style="width:140px; vertical-align:middle;" /></label>
-            <label style="font-size:0.8rem; font-weight:700;">🔍 Zoom <input type="range" id="ctlScale" min="0.4" max="2.5" step="0.05" value="1" style="width:120px; vertical-align:middle;" /></label>
-            <label style="font-size:0.8rem; font-weight:700;">🔄 Rotação <input type="range" id="ctlRot" min="-60" max="60" value="0" style="width:120px; vertical-align:middle;" /></label>
-          </div>
-          <button class="action-btn secondary" onclick="resetStickerTransform()">↺ Resetar posição</button>
+        <div class="result-image-wrapper">
+          <canvas id="finalCanvas" style="width:100%; height:auto; max-height:500px; object-fit:contain; border-radius:12px; background:#eee; display:block;"></canvas>
         </div>
         <div class="caption-label">📝 Legenda para Instagram:</div>
         <div class="caption-box" id="captionBox"></div>
@@ -395,7 +384,7 @@
         </div>
         <div class="feature-card">
           <div class="icon">6️⃣</div>
-          <h3>Poste em 1 clique</h3>
+          <h3>Gera o post</h3>
           <p>Legenda + keywords prontas. Baixe, copie e poste. Pronto!</p>
         </div>
       </div>
@@ -420,7 +409,7 @@
     let originalFile = null;
     let watermarkFile = null;
     let igConnected = false;
-    let stickerText = 'Hora do Banho! 🐾';
+    let postText = 'Banho e Tosa aberto com meu telefone (24) 99866-9962';
 
     // Cores da logomarca Adonay Mídia Social
     const BRAND = { primary: '#7E01E0', secondary: '#7800B0', accent: '#FE00CE', white: '#FFFFFF', black: '#000000' };
@@ -481,73 +470,21 @@
         document.getElementById('originalImg').src = ev.target.result;
         document.getElementById('previewArea').classList.add('active');
         document.getElementById('styleSection').style.display = 'block';
-        document.getElementById('stickerSection').style.display = 'block';
+        document.getElementById('postSection').style.display = 'block';
         document.getElementById('generateSection').style.display = 'block';
         renderPreview();
       };
       reader.readAsDataURL(file);
     });
 
-    const stickerTextInput = document.getElementById('stickerText');
-    if (stickerTextInput) {
-      stickerTextInput.addEventListener('input', function(e) {
-        stickerText = e.target.value.trim();
-        const hint = document.getElementById('stickerHint');
-        if (hint) hint.textContent = stickerText ? 'Frase: "' + stickerText + '"' : 'Frase atual: "Hora do Banho! 🐾"';
+    const postTextInput = document.getElementById('postText');
+    if (postTextInput) {
+      postTextInput.addEventListener('input', function(e) {
+        postText = e.target.value.trim();
+        const hint = document.getElementById('postTextHint');
+        if (hint) hint.textContent = postText ? 'Frase: "' + postText + '"' : 'Frase atual: "Banho e Tosa aberto com meu telefone (24) 99866-9962"';
       });
     }
-
-    // ---- Controle livre do sticker (arrastar / zoom / rotação) ----
-    let stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
-
-    function updateStickerPreview() {
-      const img = document.getElementById('resultPreviewImg');
-      if (!img) return;
-      img.style.transform = 'translate(' + stickerTransform.x + 'px, ' + stickerTransform.y + 'px) scale(' + stickerTransform.scale + ') rotate(' + stickerTransform.rot + 'deg)';
-    }
-
-    function resetStickerTransform() {
-      stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
-      updateStickerPreview();
-      const x = document.getElementById('ctlX');
-      const y = document.getElementById('ctlY');
-      const s = document.getElementById('ctlScale');
-      const r = document.getElementById('ctlRot');
-      if (x) x.value = 0;
-      if (y) y.value = 0;
-      if (s) s.value = 1;
-      if (r) r.value = 0;
-    }
-
-    const resultWrapper = document.getElementById('resultWrapper');
-    let dragState = null;
-    if (resultWrapper) {
-      resultWrapper.addEventListener('pointerdown', function(e) {
-        if (e.target && e.target.tagName === 'INPUT') return;
-        dragState = { x: e.clientX, y: e.clientY, ox: stickerTransform.x, oy: stickerTransform.y };
-        resultWrapper.setPointerCapture(e.pointerId);
-      });
-      resultWrapper.addEventListener('pointermove', function(e) {
-        if (!dragState) return;
-        stickerTransform.x = dragState.ox + (e.clientX - dragState.x);
-        stickerTransform.y = dragState.oy + (e.clientY - dragState.y);
-        updateStickerPreview();
-      });
-      resultWrapper.addEventListener('pointerup', function(e) { dragState = null; });
-    }
-
-    ['ctlX', 'ctlY', 'ctlScale', 'ctlRot'].forEach(function(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('input', function(e) {
-        const v = +this.value;
-        if (id === 'ctlX') stickerTransform.x = v;
-        if (id === 'ctlY') stickerTransform.y = v;
-        if (id === 'ctlScale') stickerTransform.scale = v;
-        if (id === 'ctlRot') stickerTransform.rot = v;
-        updateStickerPreview();
-      });
-    });
 
     const uploadCard = document.getElementById('uploadCard');
     uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
@@ -621,7 +558,7 @@
       return ctx;
     }
 
-    function drawStickerText(ctx, text, w, h) {
+    function drawPostText(ctx, text, w, h) {
       if (!text) return;
       const fontSize = Math.min(150, Math.max(46, w / 10));
       const font = `900 ${fontSize}px 'Arial Black', 'Arial Bold', Impact, sans-serif`;
@@ -730,8 +667,8 @@
       try {
         const img = await loadImageFromFile(originalFile);
         const ctx = paintTransformed(canvas, img, selectedStyle, 3840);
-        if (stickerText) {
-          // Composto de sticker: pet + elementos decorativos + frase + borda + marca d'água
+        if (postText) {
+          // Composto do post: pet + elementos decorativos + frase + borda + marca d'água
           const inset = Math.round(Math.min(canvas.width, canvas.height) * 0.055);
           const pw = canvas.width - inset * 2;
           const ph = canvas.height - inset * 2;
@@ -776,7 +713,7 @@
           ctx.beginPath(); ctx.arc(inset + pw * 0.94, inset + ph * 0.6, Math.max(6, pw * 0.05), 0, Math.PI * 2); ctx.fill();
 
           // Frase com lettering cartoon 3D + glossy
-          drawStickerText(ctx, stickerText, pw, ph);
+          drawPostText(ctx, postText, pw, ph);
 
           await drawWatermark(ctx, canvas);
 
@@ -797,9 +734,9 @@
         captionBox.style.display = captionEnabled ? 'block' : 'none';
 
         const resultTitle = document.getElementById('resultTitle');
-        resultTitle.innerHTML = stickerText
-          ? `✨ Sticker criado: <strong>"${stickerText}"</strong> com Efeito 4K está pronta!`
-          : '✨ Sua foto profissional <strong>4K</strong> está pronta!';
+        resultTitle.innerHTML = postText
+          ? `📱 Post criado: <strong>"${postText}"</strong> com Efeito 4K está pronto!`
+          : '📱 Foto pronta para post com Efeito 4K!';
 
         const keywordsEnabled = document.getElementById('toggleKeywords').checked;
         const kwBox = document.getElementById('keywordsBox');
@@ -815,18 +752,6 @@
         }
         kwBox.style.display = keywordsEnabled ? 'block' : 'none';
 
-        // Prévia do sticker sobre a foto (arrastável / zoom / rotação)
-        try {
-          const dataUrl = canvas.toDataURL('image/png');
-          const img = document.getElementById('resultPreviewImg');
-          img.src = dataUrl;
-          img.style.display = 'block';
-          document.getElementById('finalCanvas').style.display = 'none';
-          document.getElementById('stickerControls').style.display = 'block';
-          stickerTransform = { x: 0, y: 0, scale: 1, rot: 0 };
-          updateStickerPreview();
-        } catch (e) { /* mantém canvas */ }
-
         loading.classList.remove('active');
         resultSection.classList.add('active');
         resultSection.scrollIntoView({ behavior: 'smooth' });
@@ -841,29 +766,15 @@
     function downloadImage() {
       const canvas = document.getElementById('finalCanvas');
       if (!canvas.width) { alert('Gere a foto primeiro.'); return; }
-      const src = document.getElementById('resultPreviewImg');
-      const out = document.createElement('canvas');
-      out.width = canvas.width;
-      out.height = canvas.height;
-      const octx = out.getContext('2d');
-      const img = (src && src.tagName === 'IMG') ? src : canvas;
-      const draw = () => {
-        octx.save();
-        octx.translate(canvas.width / 2, canvas.height / 2);
-        octx.rotate(stickerTransform.rot * Math.PI / 180);
-        octx.scale(stickerTransform.scale, stickerTransform.scale);
-        octx.translate(-canvas.width / 2, -canvas.height / 2);
-        octx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        octx.restore();
-        const link = document.createElement('a');
-        link.download = 'adonay-instapet-sticker.jpg';
-        link.href = out.toDataURL('image/jpeg', 0.95);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      };
-      if (src && src.tagName === 'IMG' && src.src) { src.onload = draw; src.src = src.src; }
-      else { draw(); }
+      let url;
+      try { url = canvas.toDataURL('image/jpeg', 0.95); }
+      catch (e) { alert('Não foi possível gerar o arquivo. Tente novamente.'); return; }
+      const link = document.createElement('a');
+      link.download = 'adonay-instapet-post.jpg';
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     function copyCaption() {
