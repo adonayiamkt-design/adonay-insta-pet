@@ -75,6 +75,9 @@
     .preview-box h4 { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
     .preview-box img { width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 8px; background: #eee; }
 
+    .post-decor-btn { padding: 10px 18px; border-radius: 10px; border: 2px solid #ddd; background: #fff; color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .post-decor-btn.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+
     .style-section { padding: 30px 20px; background: var(--card); }
     .style-section h3 { color: var(--primary); text-align: center; margin-bottom: 16px; }
     .style-grid { display: grid; grid-template-columns: minmax(0, 420px); justify-content: center; gap: 16px; max-width: 420px; margin: 0 auto; }
@@ -319,6 +322,15 @@
       <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Digite o texto do post — o app cria o post com a foto do seu pet.</p>
       <input id="postText" type="text" maxlength="40" placeholder="Ex: Banho e Tosa aberto com meu telefone (24) 99866-9962" style="width:100%;max-width:480px;padding:14px;border:2px solid var(--primary);border-radius:12px;font-size:1.15rem;font-weight:700;color:var(--primary);background:#fff;outline:none;text-align:center;" />
       <p id="postTextHint" style="color:var(--muted);font-size:0.8rem;margin-top:8px;">Frase atual: "Banho e Tosa aberto com meu telefone (24) 99866-9962"</p>
+      <div id="postDecorBox" style="max-width:560px; margin:14px auto 0; background:var(--card); border-radius:12px; padding:14px; text-align:center;">
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Escolha os elementos do post:</p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="post-decor-btn active" data-decor="full">✨ Padrão</button>
+          <button type="button" class="post-decor-btn" data-decor="bubbles">🫧 Bolhas</button>
+          <button type="button" class="post-decor-btn" data-decor="drops">💧 Gotas</button>
+          <button type="button" class="post-decor-btn" data-decor="none">⬜ Só texto</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -410,6 +422,7 @@
     let watermarkFile = null;
     let igConnected = false;
     let postText = 'Banho e Tosa aberto com meu telefone (24) 99866-9962';
+    let postDecor = 'full';
 
     // Cores da logomarca Adonay Mídia Social
     const BRAND = { primary: '#7E01E0', secondary: '#7800B0', accent: '#FE00CE', white: '#FFFFFF', black: '#000000' };
@@ -485,6 +498,10 @@
         if (hint) hint.textContent = postText ? 'Frase: "' + postText + '"' : 'Frase atual: "Banho e Tosa aberto com meu telefone (24) 99866-9962"';
       });
     }
+
+    document.querySelectorAll('[data-decor]').forEach(function(btn) {
+      btn.addEventListener('click', function() { selectPostDecor(btn); });
+    });
 
     const uploadCard = document.getElementById('uploadCard');
     uploadCard.addEventListener('dragover', (e) => { e.preventDefault(); uploadCard.style.borderColor = '#FE00CE'; });
@@ -616,6 +633,12 @@
       return true;
     }
 
+    function selectPostDecor(btn) {
+      document.querySelectorAll('[data-decor]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      postDecor = btn.dataset.decor;
+    }
+
     async function drawWatermark(ctx, canvas) {
       const enabled = document.getElementById('toggleWatermark').checked;
       if (!enabled) return;
@@ -690,6 +713,7 @@
           ctx.drawImage(baseC, 0, 0, baseW, baseH, inset, inset, pw, ph);
           ctx.restore();
 
+          if (postDecor === 'full' || postDecor === 'drops') {
           // Gotas rosas acima do texto
           const pink = '#FF5CA8';
           ctx.fillStyle = pink;
@@ -703,7 +727,9 @@
           ctx.beginPath(); ctx.arc(inset + pw * 0.2, inset + ph + 12, Math.max(8, pw * 0.05), 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(inset + pw * 0.3, inset + ph + 22, Math.max(6, pw * 0.035), 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(inset + pw * 0.75, inset + ph + 10, Math.max(7, pw * 0.045), 0, Math.PI * 2); ctx.fill();
+          }
 
+          if (postDecor === 'full' || postDecor === 'bubbles') {
           // Bolhas de sabão azuis brilhantes nas laterais
           const blue2 = ctx.createLinearGradient(inset, inset, inset + pw, inset + ph);
           blue2.addColorStop(0, '#29B6F6');
@@ -711,6 +737,7 @@
           ctx.fillStyle = blue2;
           ctx.beginPath(); ctx.arc(inset + pw * 0.07, inset + ph * 0.35, Math.max(8, pw * 0.07), 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(inset + pw * 0.94, inset + ph * 0.6, Math.max(6, pw * 0.05), 0, Math.PI * 2); ctx.fill();
+          }
 
           // Frase com lettering cartoon 3D + glossy
           drawPostText(ctx, postText, pw, ph);
